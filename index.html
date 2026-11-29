@@ -932,6 +932,75 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .fyCarte .fyCC{background:linear-gradient(160deg,#3a2c10 0%,#1a160e 55%,#231c0f 100%);box-shadow:inset 0 0 0 1px rgba(255,200,87,.2)}
 .fyCarte .ccHaut b{color:#ffc857}.fyCarte .ccNum{color:#fff3d1}
 
+/* ===== PROGRESSION ===== */
+.plOng button{font-size:12px;letter-spacing:.14em}
+.plPt{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:4px;border-radius:50%;background:var(--red,#ff3d5a);color:#fff;font-size:11px;letter-spacing:0;animation:pulse 1.4s infinite}
+.plIntro{margin:0 0 12px;color:var(--dim);font-size:13.5px;line-height:1.45}
+.plH{display:block;margin-bottom:10px;font:700 12px Rajdhani,sans-serif;letter-spacing:.24em;color:var(--glow);text-shadow:0 0 6px rgba(var(--glowRGB),.5)}
+.plSerie{display:flex;gap:14px;align-items:center;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(var(--glowRGB),.25);background:rgba(3,8,22,.6)}
+.plFlam{position:relative;width:54px;height:58px;flex:none;display:grid;place-items:center}
+.plFlam svg{position:absolute;inset:0;width:100%;height:100%;fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.25);stroke-width:1}
+.plSerie.vive .plFlam svg{fill:rgba(255,140,40,.25);stroke:#ffa04a;filter:drop-shadow(0 0 6px #ff8a2a);animation:plFeu 1.6s ease-in-out infinite}
+.plSerie.ok .plFlam svg{fill:rgba(255,170,60,.45)}
+@keyframes plFeu{50%{transform:scale(1.06) translateY(-1px);filter:drop-shadow(0 0 10px #ff8a2a)}}
+.plFlam b{position:relative;margin-top:12px;font:700 20px Rajdhani,sans-serif;color:#fff}
+.plSx{flex:1;min-width:0}.plSx>b{font:700 15px Rajdhani,sans-serif;letter-spacing:.1em;color:#fff}
+.plSx small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.plBar{height:5px;margin:7px 0 5px;background:rgba(255,255,255,.1)}.plBar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a2a,#ffd36b);box-shadow:0 0 8px #ff8a2a}
+.plPal{display:flex!important;gap:10px;flex-wrap:wrap}.plPal span{opacity:.5}.plPal span.on{opacity:1;color:#ffd36b}
+.plTabac>b{font:700 12px Rajdhani,sans-serif;letter-spacing:.24em;color:var(--glow)}.plTabac p{margin:6px 0 10px;color:var(--dim);font-size:13px}
+.plBtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.plBig{background:rgba(var(--glowRGB),.25)!important;color:#fff!important;box-shadow:0 0 12px rgba(var(--glowRGB),.35)}
+.plOk{color:#5dff9b;font:700 13px Rajdhani,sans-serif;letter-spacing:.12em}.plKo{color:#ff6b7b;font:700 13px Rajdhani,sans-serif;letter-spacing:.12em}
+.plSemNav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.plSemNav>b{text-align:center;font:700 15px Rajdhani,sans-serif;letter-spacing:.24em;color:#fff}.plSemNav small{display:block;font-size:12px;letter-spacing:.08em;color:var(--dim);font-weight:600}
+.plSemNav .btn[disabled]{opacity:.3;pointer-events:none}
+.plChiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.plChiffres>div{padding:10px 8px;text-align:center;border:1px solid rgba(var(--glowRGB),.25);background:rgba(3,8,22,.6)}
+.plChiffres b{display:block;font:700 20px Rajdhani,sans-serif;color:#fff;text-shadow:0 0 8px rgba(var(--glowRGB),.6)}
+.plChiffres span{font:700 10px Rajdhani,sans-serif;letter-spacing:.16em;color:var(--dim)}
+.plDeux{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.plDeux .qCarte{margin-bottom:12px}
+.plXp{display:grid;grid-template-columns:150px 1fr 82px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.plXp span{color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plXp b{text-align:right;color:#fff;font-weight:700;white-space:nowrap}
+.plXp i{height:7px;background:rgba(255,255,255,.08)}.plXp em{display:block;height:100%;background:var(--glow);box-shadow:0 0 6px var(--glow)}
+.plXp em.neg{background:#ff5d6e;box-shadow:0 0 6px #ff5d6e}.plXp em.ok{background:#5dff9b;box-shadow:0 0 6px #5dff9b}
+.plL{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}.plL span{color:var(--dim)}.plL b{color:#fff}
+.plObj p{margin:0 0 10px;color:#fff;font-size:14px}
+.plForm1{display:flex;gap:8px}.plForm1 input{flex:1}
+.plForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.plCorps input,.plCorps select{min-width:0;background:rgba(3,8,22,.85);border:1px solid rgba(var(--glowRGB),.35);color:var(--txt);padding:9px 10px;font:600 14px Rajdhani,sans-serif}
+.plVide{margin:0;color:var(--dim);font-size:13px}
+.plTitres{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.plTitre{padding:12px;border:1px solid rgba(255,255,255,.1);background:rgba(3,8,22,.5);display:flex;flex-direction:column;gap:4px;opacity:.55}
+.plTitre.ok{opacity:1;border-color:rgba(var(--glowRGB),.4)}.plTitre.act{border-color:#ffd36b;box-shadow:0 0 12px rgba(255,211,107,.3)}
+.plTitre small,.plSx small,.plChiffres span,.plLi small{letter-spacing:normal;font-family:Inter,system-ui,sans-serif}.plChiffres span{font:700 10px Rajdhani,sans-serif;letter-spacing:.16em}
+.plTitre b{font:700 15px Rajdhani,sans-serif;letter-spacing:.06em;color:#fff}.plTitre small{color:var(--dim);font-size:12px;flex:1}
+.plTitre span{font:700 11px Rajdhani,sans-serif;letter-spacing:.2em;color:#ffd36b}.plTitre span.lock{color:var(--dim)}.plTitre .btn{align-self:flex-start;padding:5px 10px}
+.plGraph{width:100%;height:auto;display:block}.plGraph .gr{stroke:rgba(255,255,255,.08)}.plGraph rect{fill:#7fd4ff;filter:drop-shadow(0 0 4px rgba(127,212,255,.5))}
+.plGraph rect:hover{fill:#b6e8ff}.plGraph text{font:600 12px Rajdhani,sans-serif;text-anchor:middle}.plGraph .v{fill:#fff}.plGraph .l{fill:#8a94a8}
+.plLi{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.plLi b{flex:1;min-width:0;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plLi em{font-style:normal;color:#fff}.plLi small{color:var(--dim)}
+.plLi .tg{flex:none;padding:2px 7px;border:1px solid rgba(var(--glowRGB),.4);font:700 10px Rajdhani,sans-serif;letter-spacing:.12em;color:var(--glow)}
+.plLi .tg.vente,.plLi .tg.ok{color:#5dff9b;border-color:rgba(93,255,155,.5)}.plLi .tg.ko{color:#ff6b7b;border-color:rgba(255,107,123,.5)}
+.plX{border:0;background:none;color:var(--dim);cursor:pointer}.plX:hover{color:#ff6b7b}
+.plDonjon{text-align:left}.plChr{font:700 64px/1 Rajdhani,sans-serif;letter-spacing:.06em;text-align:center;color:#fff;text-shadow:0 0 18px var(--glow);margin:8px 0 12px}
+.plDonjon p{color:var(--dim);font-size:13px;text-align:center}.plDonjon>.btn{display:block;margin:0 auto}
+.plMan{margin-top:12px}.plMan summary{cursor:pointer;color:var(--dim);font-size:13px;margin-bottom:8px}
+.plUrg{border-color:rgba(255,61,90,.7);background:rgba(40,4,12,.6);box-shadow:0 0 18px rgba(255,61,90,.25)}
+.plUrg>b{display:block;margin:4px 0;font:700 18px Rajdhani,sans-serif;color:#fff}.plUrg p{margin:0 0 10px;color:#f3c3cb;font-size:13px}
+.plTag{font:700 11px Rajdhani,sans-serif;letter-spacing:.24em;color:#ff5d6e}
+.plBoss{border-color:rgba(196,139,255,.55);background:linear-gradient(135deg,rgba(40,10,60,.7),rgba(3,8,22,.7))}
+.plBoss.vaincu{border-color:#5dff9b}.plBossT{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.plBossT>div:first-child{flex:1}.plBossT b{display:block;margin:4px 0 2px;font:700 22px Rajdhani,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 0 10px #c48bff}
+.plBossT p{margin:0;color:var(--dim);font-size:13px}.plBoss .plTag{color:#c48bff}
+.plBossI{font-size:42px;line-height:1;color:#c48bff;text-shadow:0 0 16px #c48bff}
+.plBossFx{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;background:radial-gradient(circle,rgba(196,139,255,.35),rgba(0,0,0,.85));animation:plFx 3.2s ease forwards}
+.plBossFx b{font:700 clamp(40px,8vw,90px) Rajdhani,sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 0 30px #c48bff,0 0 60px #c48bff}
+.plBossFx span{font:700 20px Rajdhani,sans-serif;letter-spacing:.3em;color:#ffd36b}
+@keyframes plFx{0%{opacity:0;transform:scale(1.3)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@media(max-width:700px){.plDeux{grid-template-columns:1fr}.plXp{grid-template-columns:100px 1fr 64px}.plChr{font-size:48px}.plOng button{font-size:10px;letter-spacing:.06em;padding:9px 2px}}
+@media(prefers-reduced-motion:reduce){.plSerie.vive .plFlam svg,.plBossFx,.plPt{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1880,9 +1949,9 @@ function fermerSys(){if(!sysVue)return;if(sysVue==="penalite"&&etat.penal&&!etat
   sysVue=null;clearInterval(sysTimer);$("sysWin").classList.remove("on");majDock()}
 function rendreSys(){
   const w=$("sysWin");w.classList.toggle("rouge",sysVue==="penalite");
-  const T={quete:"QUÊTE QUOTIDIENNE",penalite:"ZONE DE PÉNALITÉ",donjons:"DONJONS",histo:"HISTORIQUE",quetes:"QUÊTES",edt:"EMPLOI DU TEMPS",entr:"ENTRAÎNEMENT",argent:"ARGENT"};
+  const T={quete:"QUÊTE QUOTIDIENNE",penalite:"ZONE DE PÉNALITÉ",donjons:"DONJONS",histo:"HISTORIQUE",quetes:"QUÊTES",edt:"EMPLOI DU TEMPS",entr:"ENTRAÎNEMENT",argent:"ARGENT",prog:"PROGRESSION"};
   $("sysTitre").textContent=T[sysVue]||"";
-  $("sysCorps").innerHTML=sysVue==="quete"?vueQuete():sysVue==="penalite"?vuePenalite():sysVue==="donjons"?vueDonjons():sysVue==="histo"?vueHisto():sysVue==="quetes"?vueQuetes():sysVue==="edt"?vueEdt():sysVue==="entr"?vueEntrainement():sysVue==="argent"?vueArgent():"";
+  $("sysCorps").innerHTML=sysVue==="quete"?vueQuete():sysVue==="penalite"?vuePenalite():sysVue==="donjons"?vueDonjons():sysVue==="histo"?vueHisto():sysVue==="quetes"?vueQuetes():sysVue==="edt"?vueEdt():sysVue==="entr"?vueEntrainement():sysVue==="argent"?vueArgent():sysVue==="prog"?vueProg():"";
 }
 function glitchOuvre(el){try{el.animate([
     {clipPath:"inset(49% -40px 49% -40px)",filter:"brightness(3)",transform:"scaleX(.6)"},
@@ -2571,7 +2640,7 @@ appliquerTheme(true);majVue();rendre();
    Fusion : le journal des quêtes est réuni des deux côtés, le reste suit la version la plus récente. */
 const SB={url:"https://vildzxdbiayignkshcca.supabase.co",cle:"sb_publishable_NMxVL7Y8y3W8dvAnVHOcqg_k6lERTt-"};
 const URL_WEB="https://katbe-png.github.io/system/";
-const VERSION_APP="1795977251";
+const VERSION_APP="1795978611";
 /* App Mac : si une nouvelle version est en ligne, la page se recharge d'elle-même
    dès que la fenêtre n'est pas utilisée (l'app Mac a déjà téléchargé le fichier). */
 function verifVersion(){if(!/Electron/.test(navigator.userAgent))return;
@@ -2637,6 +2706,13 @@ function fusion(loc,dist){
   if(loc.fullbody||dist.fullbody)r.fullbody=JSON.parse(JSON.stringify(((loc.fullbody||{})._maj||0)>=((dist.fullbody||{})._maj||0)?loc.fullbody:dist.fullbody));
   // QG : améliorations réunies une par une (la plus récente gagne), suppressions mémorisées
   if(loc.qg||dist.qg){const ql=loc.qg||{},qd=dist.qg||{},sq=new Set([...(ql.suppr||[]),...(qd.suppr||[])]);r.qg={items:parId(ql.items,qd.items).filter(x=>!sq.has(x.id)),suppr:[...sq].slice(-300),init:ql.init||qd.init}}
+  // PROGRESSION : ventes, révisions et urgences réunies une par une ; jours sans fumer et bonus additionnés
+  if(loc.plus||dist.plus){const pl=loc.plus||{},pd=dist.plus||{},sp=new Set([...(pl.suppr||[]),...(pd.suppr||[])]),U=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+    const parCle=(a,b)=>{const o={...(a||{})};for(const [k,v] of Object.entries(b||{}))if(!o[k]||((v&&v.maj)||0)>((o[k]&&o[k].maj)||0))o[k]=v;return o};
+    const tl=pl._tabMaj||0,td=pd._tabMaj||0;
+    r.plus={ventes:parId(pl.ventes,pd.ventes).filter(x=>!sp.has(x.id)),rev:parId(pl.rev,pd.rev).filter(x=>!sp.has(x.id)),urg:parId(pl.urg,pd.urg),
+      tabac:(tl===td?U(pl.tabac,pd.tabac):tl>td?(pl.tabac||[]):(pd.tabac||[])).sort(),_tabMaj:Math.max(tl,td),bonus:U(pl.bonus,pd.bonus),suppr:[...sp].slice(-500),
+      obj:parCle(pl.obj,pd.obj),boss:parCle(pl.boss,pd.boss),bilanVu:[pl.bilanVu||"",pd.bilanVu||""].sort().pop()}}
   if(loc.programme||dist.programme)r.programme=JSON.parse(JSON.stringify(((loc.programme||{})._maj||0)>=((dist.programme||{})._maj||0)?loc.programme:dist.programme));
   r.donjons={finis,actifs:[...act.values()].filter(x=>!finis.some(f=>!f.rep&&f.id===x.id&&f.date>=x.debut)).slice(0,2)};
   if(loc.qj&&dist.qj&&loc.qj.date===dist.qj.date){const f=q=>(q.statut==="reussie"?100:0)+q.taches.filter(t=>t.fait).length;r.qj=JSON.parse(JSON.stringify(f(loc.qj)>=f(dist.qj)?loc.qj:dist.qj))}
@@ -3144,6 +3220,232 @@ function garderSaisie(fn){const w=function(...a){
   scr.forEach(([x,t])=>{if(document.body.contains(x))x.scrollTop=t});return r};return w}
 rendreSys=garderSaisie(rendreSys);rendre=garderSaisie(rendre);if(typeof rendreInv==="function")rendreInv=garderSaisie(rendreInv);
 setTimeout(majHoloArg,900);
+
+/* ===== PROGRESSION : séries, bilan hebdo, titres, ventes, révisions, urgences, boss ===== */
+function PL(){if(!etat.plus)etat.plus={};const P=etat.plus;
+  for(const k of ["ventes","rev","tabac","bonus","urg","suppr"])if(!Array.isArray(P[k]))P[k]=[];
+  for(const k of ["obj","boss"])if(!P[k]||typeof P[k]!=="object")P[k]={};return P}
+const plUid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const plHash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const lundiDe=d=>{const x=new Date(d+"T12:00:00"),j=(x.getDay()+6)%7;return ajJours(d,-j)};
+function semCle(d){const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+3-(x.getDay()+6)%7);const w1=new Date(x.getFullYear(),0,4);
+  return x.getFullYear()+"-S"+String(1+Math.round(((x-w1)/864e5-3+(w1.getDay()+6)%7)/7)).padStart(2,"0")}
+const dansSem=(d,l)=>d>=l&&d<=ajJours(l,6);
+const moisDe=d=>d.slice(0,7);
+const fmtMin=m=>m>=60?`${Math.floor(m/60)} h${m%60?" "+String(m%60).padStart(2,"0"):""}`:`${m} min`;
+const xpPlus=(stat,xp,note,t)=>{crediter(stat,xp,note,"E",t||Date.now())};
+const retirerXP=t=>{if(!t)return;etat.journal=etat.journal.filter(j=>j.t!==t);etat._suppr=[...(etat._suppr||[]),t].slice(-500)};
+const seancesFinies=()=>etat.seances.filter(s=>s.fini&&!s.annulee);
+
+/* ---------- séries ---------- */
+function serieJours(ok){const a=auj();let d=ok(a)?a:ajJours(a,-1),n=0;while(ok(d)&&n<2000){n++;d=ajJours(d,-1)}return{n,debut:ajJours(d,1),auj:ok(a)}}
+function serieSemaines(){const nb=l=>seancesFinies().filter(s=>dansSem(s.date,l)).length,l0=lundiDe(auj());
+  let l=nb(l0)>=2?l0:ajJours(l0,-7),n=0;while(nb(l)>=2&&n<300){n++;l=ajJours(l,-7)}return{n,debut:ajJours(l,7),auj:nb(l0)>=2,cette:nb(l0)}}
+const SERIES=[
+  {k:"qj",nom:"Quête du jour",u:"jours",stat:"dis",pal:[7,30,100],xp:[60,180,500],f:()=>serieJours(d=>jourReussi(d))},
+  {k:"tabac",nom:"Sans fumer",u:"jours",stat:"vit",pal:[7,30,90],xp:[80,250,600],f:()=>serieJours(d=>PL().tabac.includes(d))},
+  {k:"rev",nom:"Révisions",u:"jours",stat:"int",pal:[7,30,100],xp:[50,150,400],f:()=>serieJours(d=>PL().rev.some(r=>r.d===d))},
+  {k:"entr",nom:"Entraînement",u:"semaines",stat:"dis",pal:[4,12,26],xp:[80,250,600],f:serieSemaines}];
+function bonusSeries(){const P=PL();let ch=false;
+  for(const S of SERIES){const s=S.f();S.pal.forEach((p,i)=>{const cle=`${S.k}:${s.debut}:${p}`;
+    if(s.n>=p&&!P.bonus.includes(cle)){P.bonus.push(cle);const j0=joueur();xpPlus(S.stat,S.xp[i],`Série ${S.nom} : ${p} ${S.u}`);ch=true;
+      setTimeout(()=>{notif("[ SÉRIE ]",`${S.nom} : ${p} ${S.u} d'affilée · +${S.xp[i]} XP`,true);sfx("or");apresGain(j0)},800)}})}
+  if(P.bonus.length>400)P.bonus=P.bonus.slice(-400);return ch}
+/* la quête « Arrêter de fumer » avance toute seule avec la série */
+function majQueteTabac(){const q=etat.quetes.find(x=>x.cle==="l_tabac"&&x.statut==="active");if(!q)return false;
+  const n=SERIES[1].f().n,seuils=[[1,1],[7,2],[14,3],[30,4],[61,5],[91,6]];let ch=false;
+  for(const [s,i] of seuils)if(n>=s&&q.etapes[i]&&!q.etapes[i].fait){q.etapes[i].fait=true;ch=true}
+  if(n>=1&&q.etapes[0]&&!q.etapes[0].fait){q.etapes[0].fait=true;ch=true}
+  if(ch)q.maj=Date.now();return ch}
+
+/* ---------- ventes ---------- */
+const V_TYPES={vente:["Vente conclue","cha",30],rdv:["Rendez-vous client","dsc",10],relance:["Devis / relance","elo",5]};
+function majQueteVente(){const q=etat.quetes.find(x=>x.cle==="p_vente"&&x.statut==="active");if(!q)return false;
+  const n=PL().ventes.filter(v=>v.type==="vente"&&v.d>=q.cree).length;let ch=false;
+  [[3,0],[6,1],[10,2]].forEach(([s,i])=>{if(n>=s&&q.etapes[i]&&!q.etapes[i].fait){q.etapes[i].fait=true;ch=true}});if(ch)q.maj=Date.now();return ch}
+
+/* ---------- révisions ---------- */
+const MATIERES=["E1 · Culture générale","E2 · Anglais","E3 · CEJM","E4 · Négociation-vente","E5 · Relation client à distance","E6 · Animation de réseaux","Projet de marque","Autre"];
+const REV_KEY="systeme_rev_encours";
+const revEnCours=()=>{try{return JSON.parse(localStorage.getItem(REV_KEY)||"null")}catch(e){return null}};
+const revSet=v=>{try{v?localStorage.setItem(REV_KEY,JSON.stringify(v)):localStorage.removeItem(REV_KEY)}catch(e){}};
+const xpRev=m=>Math.max(5,Math.round(m*.6));
+function ajouterRev(mat,min,d){const P=PL(),t=Date.now(),j0=joueur();
+  P.rev.push({id:"r"+plUid(),t,d:d||auj(),mat,min,xpT:t,maj:t});xpPlus("int",xpRev(min),`Révision : ${mat} (${fmtMin(min)})`,t);
+  bonusSeries();sauver();sfx("valide");notif("[ DONJON DE RÉVISION ]",`${fmtMin(min)} sur ${mat} · +${xpRev(min)} XP Intelligence`,true);apresGain(j0)}
+function verifRev(){const e=revEnCours();if(!e)return;if(Date.now()>=e.debut+e.min*6e4){revSet(null);ajouterRev(e.mat,e.min,auj(new Date(e.debut)));if(sysVue==="prog")rendreSys()}}
+
+/* ---------- quêtes d'urgence ---------- */
+const URGENCES=[["Faire 50 pompes avant minuit","vit",70],["Faire 100 squats avant minuit","vit",70],["Tenir 3 min de gainage cumulé","vit",60],
+  ["Réviser 30 min sans téléphone","int",70],["Ranger ton bureau et ta chambre","dis",50],["Lire 20 pages","int",60],
+  ["Aucune dépense non essentielle aujourd'hui","fin",60],["Appeler quelqu'un que tu n'as pas eu depuis longtemps","dsc",50],
+  ["10 min de marche rapide ou de course","vit",50],["Téléphone posé à 23 h 30, couché avant minuit","dis",60],
+  ["Boire 2 L d'eau dans la journée","vit",40],["Enregistrer ton pitch de vente en 1 minute","elo",60],["Pas une seule cigarette aujourd'hui","vit",80]];
+const URG_PEN=30;
+function verifUrgences(){const P=PL(),a=auj(),h=new Date().getHours();let ch=false;
+  for(const u of P.urg)if(u.statut==="active"&&u.d<a){u.statut="echouee";u.maj=Date.now();
+    if(!u.penT){u.penT=new Date(u.d+"T23:59:00").getTime();xpPlus(u.stat,-URG_PEN,`Quête d'urgence ratée : ${u.txt}`,u.penT)}ch=true;
+    setTimeout(()=>notif("[ QUÊTE D'URGENCE ÉCHOUÉE ]",`${u.txt} · −${URG_PEN} XP`),1500)}
+  const hs=plHash("urg"+a);
+  if(a>="2026-11-30"&&hs%3===0&&h>=11+hs%8&&h<22&&!P.urg.some(u=>u.d===a)){const c=URGENCES[(hs>>>4)%URGENCES.length];
+    P.urg.push({id:"urg-"+a,d:a,txt:c[0],stat:c[1],xp:c[2],statut:"active",maj:Date.now()});ch=true;
+    setTimeout(()=>{sfx("alerte");notif("[ QUÊTE D'URGENCE ]",`${c[0]} · avant minuit`,true);if(!sysVue){plOng="defis";ouvrirSys("prog")}},1200)}
+  if(P.urg.length>120)P.urg=P.urg.slice(-120);return ch}
+
+/* ---------- boss du mois ---------- */
+const BOSS=[
+  {nom:"Le Golem de Pierre",desc:"Une masse de roc qui ne cède qu'à la régularité.",obj:[["seances",10],["qj",20],["rev",360]]},
+  {nom:"La Reine des Araignées",desc:"Elle tisse sa toile autour de ceux qui dépensent sans compter.",obj:[["ventes",8],["rev",480],["epargne",100]]},
+  {nom:"Le Chevalier Maudit",desc:"Son armure ne tombe que devant une volonté de fer.",obj:[["seances",12],["tabac",20],["qj",22]]},
+  {nom:"Le Roi des Glaces",desc:"Le froid fige ceux qui s'arrêtent. Ne t'arrête pas.",obj:[["rev",600],["seances",10],["ventes",6]]},
+  {nom:"Baran, Roi des Démons",desc:"Il se nourrit de tes excuses. Ne lui en donne aucune.",obj:[["qj",25],["epargne",150],["tabac",25]]},
+  {nom:"Kargalgan, Chef Orque",desc:"Un chef de guerre qui teste ton corps, ton esprit et ton bagout.",obj:[["seances",14],["ventes",10],["rev",480]]}];
+const B_OBJ={seances:["Séances terminées",""],qj:["Quêtes du jour réussies",""],rev:["Temps de révision","min"],ventes:["Ventes conclues",""],epargne:["Épargné ce mois","€"],tabac:["Jours sans fumer",""]};
+const BOSS_DEBUT="2026-12";
+function bossDu(m){const [y,mo]=m.split("-").map(Number);return BOSS[(y*12+mo)%BOSS.length]}
+function valBoss(type,m){const P=PL(),dm=d=>d&&d.slice(0,7)===m;
+  if(type==="seances")return seancesFinies().filter(s=>dm(s.date)).length;
+  if(type==="qj")return new Set([...(etat.qjHist||[])].filter(dm)).size;
+  if(type==="rev")return P.rev.filter(r=>dm(r.d)).reduce((a,r)=>a+r.min,0);
+  if(type==="ventes")return P.ventes.filter(v=>v.type==="vente"&&dm(v.d)).length;
+  if(type==="tabac")return P.tabac.filter(dm).length;
+  if(type==="epargne")return Math.round(((etat.argent&&etat.argent.mouv)||[]).filter(x=>dm(x.d)).reduce((a,x)=>a+(x.type==="ep"?x.m:x.type==="ret"?-x.m:0),0));return 0}
+const fmtObj=(t,v)=>t==="rev"?fmtMin(v):t==="epargne"?v+" €":String(v);
+
+/* ---------- bilan hebdo ---------- */
+function bilanSem(l){const P=PL(),fin=ajJours(l,6),dIn=d=>d>=l&&d<=fin,t0=new Date(l+"T00:00:00").getTime(),t1=new Date(fin+"T23:59:59").getTime();
+  const xp={};for(const j of etat.journal)if(j.t>=t0&&j.t<=t1)xp[j.stat]=(xp[j.stat]||0)+j.xp;
+  const qj=Array.from({length:7},(_,i)=>ajJours(l,i)).filter(d=>d<=auj()&&jourReussi(d)).length;
+  const mv=((etat.argent&&etat.argent.mouv)||[]).filter(x=>dIn(x.d||""));const som=t=>Math.round(mv.filter(x=>x.type===t).reduce((a,x)=>a+x.m,0)*100)/100;
+  return{l,fin,xp,qj,jours:Math.min(7,joursEntre(l,auj())+1),seances:seancesFinies().filter(s=>dIn(s.date)).length,
+    qOk:etat.quetes.filter(q=>q.statut==="accomplie"&&dIn(q.fini||"")).map(q=>q.titre),qKo:etat.quetes.filter(q=>q.statut==="echouee"&&dIn(q.fini||"")).map(q=>q.titre),
+    urgOk:P.urg.filter(u=>dIn(u.d)&&u.statut==="reussie").length,urgKo:P.urg.filter(u=>dIn(u.d)&&u.statut==="echouee").length,
+    ventes:P.ventes.filter(v=>v.type==="vente"&&dIn(v.d)).length,ca:P.ventes.filter(v=>v.type==="vente"&&dIn(v.d)).reduce((a,v)=>a+(+v.m||0),0),
+    rev:P.rev.filter(r=>dIn(r.d)).reduce((a,r)=>a+r.min,0),tabac:P.tabac.filter(dIn).length,dep:som("out"),ep:som("ep"),rent:som("in")}}
+function verifBilan(){const P=PL(),a=auj(),l=lundiDe(a),j=(new Date().getDay()+6)%7,h=new Date().getHours(),prec=ajJours(l,-7);
+  let cle=null;if(j===6&&h>=19)cle=semCle(a);else if(j<=2&&P.bilanVu!==semCle(prec)&&prec>="2026-11-23")cle=semCle(prec);
+  if(cle&&P.bilanVu!==cle&&!sysVue){P.bilanVu=cle;plOng="bilan";plSem=cle===semCle(a)?0:-1;sauver();setTimeout(()=>{sfx("verre");ouvrirSys("prog")},1800)}}
+
+/* ---------- titres supplémentaires ---------- */
+TITRES.push(
+  {n:"Souffle libre",c:()=>SERIES[1].f().n>=7},{n:"Poumons purifiés",c:()=>SERIES[1].f().n>=30},{n:"Libéré de la fumée",c:()=>SERIES[1].f().n>=90},
+  {n:"Infatigable",c:()=>SERIES[0].f().n>=30},{n:"Vendeur aguerri",c:e=>(e.plus&&e.plus.ventes||[]).filter(v=>v.type==="vente").length>=10},
+  {n:"Maître négociateur",c:e=>(e.plus&&e.plus.ventes||[]).filter(v=>v.type==="vente").length>=50},
+  {n:"Érudit",c:e=>(e.plus&&e.plus.rev||[]).reduce((a,r)=>a+r.min,0)>=1200},
+  {n:"Réactif",c:e=>(e.plus&&e.plus.urg||[]).filter(u=>u.statut==="reussie").length>=5},
+  {n:"Tueur de boss",c:e=>Object.values(e.plus&&e.plus.boss||{}).some(b=>b&&b.fait)},
+  {n:"Premier millier",c:()=>typeof patrimoine==="function"&&patrimoine()>=1000});
+const TITRE_COND={"Éveillé":"Noter ta première activité","Chasseur assidu":"15 activités notées","Discipliné":"Actif 7 jours différents","Dos de titan":"Dos à 60","Main de fer":"Force globale à 60",
+  "Langue d'argent":"Élocution à 60","Présence écrasante":"Aura à 70","Proche de la perfection":"Une stat à 90","Chasseur de rang B":"Niveau 30","Monarque":"Niveau 80",
+  "Souffle libre":"7 jours sans fumer","Poumons purifiés":"30 jours sans fumer","Libéré de la fumée":"90 jours sans fumer","Infatigable":"30 quêtes du jour d'affilée",
+  "Vendeur aguerri":"10 ventes conclues","Maître négociateur":"50 ventes conclues","Érudit":"20 h de révision","Réactif":"5 quêtes d'urgence réussies",
+  "Tueur de boss":"Vaincre un boss du mois","Premier millier":"1 000 € de patrimoine"};
+
+/* ---------- contrôle périodique ---------- */
+function verifPlus(){if(!etat)return;PL();verifRev();let ch=verifUrgences();ch=bonusSeries()||ch;ch=majQueteTabac()||ch;ch=majQueteVente()||ch;
+  if(ch)sauver();verifTitres();majPastProg();verifBilan()}
+function majPastProg(){const b=$("btnProg");if(!b)return;const n=PL().urg.filter(u=>u.statut==="active").length+(revEnCours()?1:0),p=b.querySelector(".pastille");
+  p.style.display=n?"":"none";p.textContent=n||""}
+setInterval(()=>{try{verifPlus();if(sysVue==="prog"&&plOng==="rev"&&revEnCours()){const e=$("plChrono");if(e)e.textContent=chrono()}}catch(e){}},1000*5);
+setInterval(()=>{if(sysVue==="prog"&&plOng==="rev"){const e=$("plChrono");if(e)e.textContent=chrono()}},1000);
+setTimeout(()=>{try{verifPlus()}catch(e){}},2500);
+const chrono=()=>{const e=revEnCours();if(!e)return"";const r=Math.max(0,e.debut+e.min*6e4-Date.now());return String(Math.floor(r/6e4)).padStart(2,"0")+":"+String(Math.floor(r/1e3)%60).padStart(2,"0")};
+
+/* ---------- vues ---------- */
+let plOng="series",plSem=0,plTabac=false;
+function vueProg(){const O=[["series","SÉRIES"],["bilan","BILAN"],["titres","TITRES"],["ventes","VENTES"],["rev","RÉVISIONS"],["defis","DÉFIS"]];
+  const urg=PL().urg.some(u=>u.statut==="active");
+  return `<div class="qOnglets plOng">${O.map(([k,l])=>`<button class="${plOng===k?"on":""}" data-plong="${k}">${l}${k==="defis"&&urg?" <b class=\"plPt\">!</b>":""}</button>`).join("")}</div>
+  <div class="plCorps">${plOng==="series"?vueSeries():plOng==="bilan"?vueBilan():plOng==="titres"?vueTitres():plOng==="ventes"?vueVentes():plOng==="rev"?vueRev():vueDefis()}</div>`}
+function carteSerie(S){const s=S.f(),suiv=S.pal.find(p=>p>s.n),max=suiv||S.pal[S.pal.length-1],pct=Math.min(100,s.n/max*100);
+  const etat2=S.k==="entr"?(s.auj?"Semaine validée":`${s.cette}/2 séances cette semaine`):(s.auj?"Validé aujourd'hui":s.n?"À valider aujourd'hui":"");
+  return `<div class="plSerie${s.n?" vive":""}${s.auj?" ok":""}"><div class="plFlam"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3 0-3-1-5 0-7Z"/></svg><b>${s.n}</b></div>
+    <div class="plSx"><b>${S.nom}</b><small>${s.n} ${s.n>1?S.u:S.u.replace(/s$/,"")} d'affilée${etat2?" · "+etat2:""}</small>
+    <div class="plBar"><i style="width:${pct}%"></i></div><small class="plPal">${S.pal.map((p,i)=>`<span class="${s.n>=p?"on":""}">${p} → +${S.xp[i]} XP</span>`).join("")}</small></div></div>`}
+function vueSeries(){const P=PL(),a=auj(),tab=P.tabac.includes(a),hier=P.tabac.includes(ajJours(a,-1));
+  return `<p class="plIntro">Chaque série casse si tu rates un jour (ou une semaine pour l'entraînement). Les paliers donnent un bonus d'XP.</p>
+  ${SERIES.map(carteSerie).join("")}
+  <div class="qCarte plTabac"><b>SANS FUMER</b><p>Valide chaque jour où tu n'as pas fumé. La quête « Arrêter de fumer » se coche toute seule aux paliers.</p>
+    <div class="plBtns">${tab?`<span class="plOk">✓ Aujourd'hui validé</span><button class="btn" data-pltab="annule">Annuler</button>`:`<button class="btn plBig" data-pltab="${a}">JE N'AI PAS FUMÉ AUJOURD'HUI</button>`}
+    ${!hier?`<button class="btn" data-pltab="${ajJours(a,-1)}">Valider hier aussi</button>`:""}</div></div>`}
+function vueBilan(){const P=PL(),l=ajJours(lundiDe(auj()),plSem*7),B=bilanSem(l),cle=semCle(l),clePrec=semCle(ajJours(l,-7)),objPrec=P.obj[clePrec],obj=P.obj[cle]||{};
+  const xs=Object.entries(B.xp).filter(([k])=>STATS[k]).sort((a,b)=>b[1]-a[1]),tot=xs.reduce((a,[,v])=>a+v,0),mx=Math.max(1,...xs.map(([,v])=>Math.abs(v)));
+  const f=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+  return `<div class="plSemNav"><button class="btn" data-plsem="-1">‹</button><b>RAPPORT DE LA SEMAINE<small>${f(B.l)} → ${f(B.fin)}${plSem===0?" · en cours":""}</small></b><button class="btn" data-plsem="1" ${plSem>=0?"disabled":""}>›</button></div>
+  <div class="plChiffres"><div><b>${tot>0?"+":""}${tot}</b><span>XP GAGNÉE</span></div><div><b>${B.qj}/${B.jours}</b><span>QUÊTES DU JOUR</span></div><div><b>${B.seances}</b><span>SÉANCES</span></div>
+    <div><b>${fmtMin(B.rev)}</b><span>RÉVISIONS</span></div><div><b>${B.ventes}</b><span>VENTES${B.ca?` · ${eur(B.ca)}`:""}</span></div><div><b>${B.tabac}/${B.jours}</b><span>JOURS SANS FUMER</span></div></div>
+  <div class="plDeux"><div class="qCarte"><b class="plH">XP PAR STAT</b>${xs.length?xs.map(([k,v])=>`<div class="plXp"><span>${STATS[k].nom}</span><i><em class="${v<0?"neg":""}" style="width:${Math.abs(v)/mx*100}%"></em></i><b>${v>0?"+":""}${v}</b></div>`).join(""):`<p class="plVide">Aucune XP cette semaine.</p>`}</div>
+    <div class="qCarte"><b class="plH">ARGENT</b><div class="plL"><span>Dépensé</span><b>${eur(B.dep)}</b></div><div class="plL"><span>Épargné</span><b>${eur(B.ep)}</b></div><div class="plL"><span>Rentrées</span><b>${eur(B.rent)}</b></div>
+      <b class="plH" style="margin-top:12px">QUÊTES</b><div class="plL"><span>Accomplies</span><b>${B.qOk.length}</b></div><div class="plL"><span>Échouées</span><b>${B.qKo.length}</b></div><div class="plL"><span>Urgences réussies / ratées</span><b>${B.urgOk} / ${B.urgKo}</b></div></div></div>
+  ${objPrec&&objPrec.txt?`<div class="qCarte plObj"><b class="plH">OBJECTIF FIXÉ LA SEMAINE D'AVANT</b><p>« ${esc(objPrec.txt)} »</p>${objPrec.ok==null?`<div class="plBtns"><button class="btn" data-plobjok="${clePrec}">ATTEINT (+40 XP)</button><button class="btn" data-plobjko="${clePrec}">RATÉ</button></div>`:`<span class="${objPrec.ok?"plOk":"plKo"}">${objPrec.ok?"✓ Atteint":"✗ Raté"}</span>`}</div>`:""}
+  <div class="qCarte plObj"><b class="plH">TON OBJECTIF POUR LA SEMAINE SUIVANTE</b><div class="plForm1"><input id="plObjTx" type="text" maxlength="90" placeholder="Ex. : 3 séances + 2 h de révision E4" value="${esc((P.obj[semCle(ajJours(l,7))]||{}).txt||"")}"><button class="btn" data-plobj="${semCle(ajJours(l,7))}">FIXER</button></div></div>`}
+function vueTitres(){const act=etat.titrePerso||titre()||"";
+  return `<p class="plIntro">Les titres se débloquent tout seuls. Choisis celui qui s'affiche dans ton Status. Titre actuel : <b>${esc(act||"aucun")}</b>.</p><div class="plTitres">${TITRES.map(x=>{const ok=etat.titres.includes(x.n)||x.c(etat);
+    return `<div class="plTitre${ok?" ok":""}${act===x.n?" act":""}"><b>${ok?esc(x.n):"???"}</b><small>${esc(TITRE_COND[x.n]||"")}</small>${ok?(act===x.n?`<span>PORTÉ</span>`:`<button class="btn" data-pltitre="${esc(x.n)}">PORTER</button>`):`<span class="lock">VERROUILLÉ</span>`}</div>`}).join("")}</div>`}
+function vueVentes(){const P=PL(),a=auj(),m=moisDe(a),V=P.ventes,vm=V.filter(v=>v.type==="vente"&&moisDe(v.d)===m),ca=vm.reduce((s,v)=>s+(+v.m||0),0);
+  const sems=Array.from({length:8},(_,i)=>ajJours(lundiDe(a),-7*(7-i))),nbs=sems.map(l=>V.filter(v=>v.type==="vente"&&dansSem(v.d,l)).length),mx=Math.max(3,...nbs);
+  const W=560,H=150,bw=W/8;
+  const svg=`<svg class="plGraph" viewBox="0 0 ${W} ${H+28}">${[0,.5,1].map(f=>`<line x1="0" x2="${W}" y1="${H-f*H*.9}" y2="${H-f*H*.9}" class="gr"/>`).join("")}
+    ${nbs.map((n,i)=>{const h=n/mx*H*.9,x=i*bw+bw*.22;return `<g><rect x="${x}" y="${H-h}" width="${bw*.56}" height="${Math.max(h,0)}" rx="4"/><title>Semaine du ${new Date(sems[i]+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} : ${n} vente${n>1?"s":""}</title>${n?`<text x="${x+bw*.28}" y="${H-h-6}" class="v">${n}</text>`:""}<text x="${x+bw*.28}" y="${H+18}" class="l">${new Date(sems[i]+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"numeric"})}</text></g>`}).join("")}</svg>`;
+  return `<div class="plChiffres"><div><b>${vm.length}</b><span>VENTES CE MOIS</span></div><div><b>${eur(ca)}</b><span>CA CE MOIS</span></div><div><b>${vm.length?eur(ca/vm.length):"—"}</b><span>PANIER MOYEN</span></div><div><b>${V.filter(v=>v.type==="rdv"&&moisDe(v.d)===m).length}</b><span>RDV CE MOIS</span></div></div>
+  <div class="qCarte"><b class="plH">VENTES CONCLUES PAR SEMAINE</b>${svg}</div>
+  <div class="qCarte"><b class="plH">NOTER</b><div class="plForm">
+    <select id="plVT">${Object.entries(V_TYPES).map(([k,t])=>`<option value="${k}">${t[0]} (+${t[2]} XP)</option>`).join("")}</select>
+    <input id="plVM" type="text" inputmode="decimal" placeholder="Montant €"><input id="plVP" type="text" maxlength="50" placeholder="Produit / client (facultatif)">
+    <input id="plVD" type="date" value="${a}"><button class="btn" data-pladdv="1">AJOUTER</button></div></div>
+  <div class="qCarte"><b class="plH">DERNIÈRES ENTRÉES</b>${V.slice().sort((x,y)=>y.t-x.t).slice(0,12).map(v=>`<div class="plLi"><span class="tg ${v.type}">${V_TYPES[v.type][0]}</span><b>${esc(v.prod||"")}</b><em>${v.m?eur(+v.m):""}</em><small>${new Date(v.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small><button class="plX" data-pldelv="${v.id}">✕</button></div>`).join("")||`<p class="plVide">Rien de noté pour l'instant.</p>`}</div>`}
+function vueRev(){const P=PL(),e=revEnCours(),a=auj(),l=lundiDe(a),sem=P.rev.filter(r=>dansSem(r.d,l)).reduce((s,r)=>s+r.min,0);
+  const tot={};for(const r of P.rev)tot[r.mat]=(tot[r.mat]||0)+r.min;const mx=Math.max(60,...Object.values(tot));
+  return `<div class="plChiffres"><div><b>${fmtMin(sem)}</b><span>CETTE SEMAINE</span></div><div><b>${fmtMin(P.rev.reduce((s,r)=>s+r.min,0))}</b><span>AU TOTAL</span></div><div><b>${SERIES[2].f().n}</b><span>JOURS D'AFFILÉE</span></div></div>
+  ${e?`<div class="qCarte plDonjon"><b class="plH">DONJON EN COURS · ${esc(e.mat)}</b><div class="plChr" id="plChrono">${chrono()}</div><p>Reste concentré, téléphone retourné. +${xpRev(e.min)} XP Intelligence à la fin.</p><button class="btn" data-plrevstop="1">ABANDONNER</button></div>`
+   :`<div class="qCarte plDonjon"><b class="plH">ENTRER DANS UN DONJON DE RÉVISION</b><div class="plForm"><select id="plRM">${MATIERES.map(m=>`<option>${m}</option>`).join("")}</select>
+     <select id="plRD">${[25,45,60].map(m=>`<option value="${m}">${m} min (+${xpRev(m)} XP)</option>`).join("")}</select><button class="btn plBig" data-plrevgo="1">ENTRER</button></div>
+     <details class="plMan"><summary>J'ai révisé sans le minuteur</summary><div class="plForm"><select id="plRM2">${MATIERES.map(m=>`<option>${m}</option>`).join("")}</select><input id="plRMin" type="text" inputmode="numeric" placeholder="Minutes"><button class="btn" data-plrevman="1">AJOUTER</button></div></details></div>`}
+  <div class="qCarte"><b class="plH">TEMPS PAR MATIÈRE</b>${Object.keys(tot).length?Object.entries(tot).sort((x,y)=>y[1]-x[1]).map(([m,v])=>`<div class="plXp"><span>${esc(m)}</span><i><em style="width:${v/mx*100}%"></em></i><b>${fmtMin(v)}</b></div>`).join(""):`<p class="plVide">Aucune révision notée.</p>`}</div>
+  <div class="qCarte"><b class="plH">DERNIÈRES SESSIONS</b>${P.rev.slice().sort((x,y)=>y.t-x.t).slice(0,8).map(r=>`<div class="plLi"><span class="tg">${fmtMin(r.min)}</span><b>${esc(r.mat)}</b><small>${new Date(r.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small><button class="plX" data-pldelr="${r.id}">✕</button></div>`).join("")||`<p class="plVide">—</p>`}</div>`}
+function vueDefis(){const P=PL(),a=auj(),act=P.urg.filter(u=>u.statut==="active"),m=moisDe(a),mb=m<BOSS_DEBUT?BOSS_DEBUT:m,B=bossDu(mb),bs=P.boss[mb]||{};
+  const fin=new Date();fin.setHours(23,59,59,0);const rest=Math.max(0,fin-Date.now()),hh=Math.floor(rest/36e5),mm=Math.floor(rest/6e4)%60;
+  const prog=B.obj.map(([t,c])=>{const v=m<BOSS_DEBUT?0:valBoss(t,mb);return{t,c,v,ok:v>=c}}),tout=prog.every(p=>p.ok)&&m>=BOSS_DEBUT;
+  const jf=new Date(+mb.slice(0,4),+mb.slice(5,7),0).getDate(),jr=m<BOSS_DEBUT?null:jf-+a.slice(8,10);
+  return `<b class="plH">QUÊTE D'URGENCE</b>${act.length?act.map(u=>`<div class="qCarte plUrg"><span class="plTag">[ URGENT ]</span><b>${esc(u.txt)}</b><p>Avant minuit · reste ${hh} h ${String(mm).padStart(2,"0")} · Récompense <b>+${u.xp} XP ${STATS[u.stat].nom}</b> · Échec <b>−${URG_PEN} XP</b></p><button class="btn plBig" data-plurg="${u.id}">ACCOMPLIE</button></div>`).join("")
+    :`<p class="plIntro">Aucune pour l'instant. Le Système peut en lancer une à tout moment de la journée, environ un jour sur trois. Tu as jusqu'à minuit.</p>`}
+  ${P.urg.filter(u=>u.statut!=="active").slice(-5).reverse().map(u=>`<div class="plLi"><span class="tg ${u.statut==="reussie"?"ok":"ko"}">${u.statut==="reussie"?"RÉUSSIE":"RATÉE"}</span><b>${esc(u.txt)}</b><small>${new Date(u.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></div>`).join("")}
+  <b class="plH" style="margin-top:18px">BOSS DU MOIS</b>
+  <div class="qCarte plBoss${bs.fait?" vaincu":""}"><div class="plBossT"><div><span class="plTag">${m<BOSS_DEBUT?"APPARAÎT LE 1ER DÉCEMBRE":bs.fait?"VAINCU":`${jr} JOUR${jr>1?"S":""} RESTANT${jr>1?"S":""}`}</span><b>${B.nom}</b><p>${B.desc}</p></div><div class="plBossI">☠</div></div>
+    ${prog.map(p=>`<div class="plXp"><span>${B_OBJ[p.t][0]}</span><i><em class="${p.ok?"ok":""}" style="width:${Math.min(100,p.v/p.c*100)}%"></em></i><b>${fmtObj(p.t,p.v)} / ${fmtObj(p.t,p.c)}</b></div>`).join("")}
+    <p class="plIntro">Récompense : +300 XP Discipline, +100 XP Vitalité, +100 XP Intelligence et le titre « Tueur de boss ».</p>
+    ${bs.fait?`<span class="plOk">✓ Boss vaincu</span>`:tout?`<button class="btn plBig" data-plboss="${mb}">VAINCRE LE BOSS</button>`:""}</div>`}
+
+/* ---------- actions ---------- */
+document.addEventListener("click",e=>{let t;
+  if(e.target.closest("#btnProg")){sfx("clic");ouvrirSys("prog");return}
+  if(sysVue!=="prog")return;const P=PL();
+  if(t=e.target.closest("[data-plong]")){plOng=t.dataset.plong;if(plOng==="bilan")plSem=0;sfx("clic");rendreSys();return}
+  if(t=e.target.closest("[data-plsem]")){plSem=Math.min(0,plSem+ +t.dataset.plsem);sfx("clic");rendreSys();return}
+  if(t=e.target.closest("[data-pltab]")){const d=t.dataset.pltab;if(d==="annule")P.tabac=P.tabac.filter(x=>x!==auj());else if(!P.tabac.includes(d)){P.tabac.push(d);P.tabac.sort();sfx("valide")}
+    P.tabac=P.tabac.slice(-800);P._tabMaj=Date.now();verifPlus();sauver();rendreSys();return}
+  if(t=e.target.closest("[data-plobj]")){const v=$("plObjTx").value.trim();P.obj[t.dataset.plobj]={...(P.obj[t.dataset.plobj]||{}),txt:v,maj:Date.now()};sauver();sfx("valide");notif("[ OBJECTIF ]",v?`Fixé : ${v}`:"Objectif effacé.");rendreSys();return}
+  if(t=e.target.closest("[data-plobjok],[data-plobjko]")){const k=t.dataset.plobjok||t.dataset.plobjko,o=P.obj[k];if(!o||o.ok!=null)return;o.ok=!!t.dataset.plobjok;o.maj=Date.now();
+    if(o.ok){const j0=joueur();o.xpT=Date.now();xpPlus("dis",40,`Objectif de la semaine atteint : ${o.txt}`,o.xpT);sfx("or");apresGain(j0)}else sfx("clic");sauver();rendreSys();return}
+  if(t=e.target.closest("[data-pltitre]")){etat.titrePerso=t.dataset.pltitre;sauver();sfx("valide");notif("[ TITRE ]",`Tu portes désormais « ${etat.titrePerso} »`);rendreSys();rendre();return}
+  if(t=e.target.closest("[data-pladdv]")){const ty=$("plVT").value,T=V_TYPES[ty],m=parseFloat(($("plVM").value||"").replace(",","."))||0,d=$("plVD").value||auj(),ti=Date.now(),j0=joueur();
+    P.ventes.push({id:"v"+plUid(),t:ti,d,type:ty,m,prod:$("plVP").value.trim(),xpT:ti,maj:ti});xpPlus(T[1],T[2],`${T[0]}${$("plVP").value.trim()?" : "+$("plVP").value.trim():""}`,ti);
+    majQueteVente();sauver();sfx("valide");notif("[ VENTE ]",`${T[0]} notée · +${T[2]} XP ${STATS[T[1]].nom}`,true);apresGain(j0);rendreSys();return}
+  if(t=e.target.closest("[data-pldelv],[data-pldelr]")){const id=t.dataset.pldelv||t.dataset.pldelr,k=t.dataset.pldelv?"ventes":"rev",x=P[k].find(v=>v.id===id);if(!x)return;
+    retirerXP(x.xpT);P[k]=P[k].filter(v=>v!==x);P.suppr=[...P.suppr,id].slice(-500);sauver();sfx("clic");rendreSys();return}
+  if(t=e.target.closest("[data-plrevgo]")){revSet({mat:$("plRM").value,min:+$("plRD").value,debut:Date.now()});sfx("plonge");notif("[ DONJON DE RÉVISION ]",`${$("plRD").value} min · ${$("plRM").value}`);majPastProg();rendreSys();return}
+  if(t=e.target.closest("[data-plrevstop]")){revSet(null);sfx("clic");notif("[ DONJON ]","Révision abandonnée : pas d'XP.");majPastProg();rendreSys();return}
+  if(t=e.target.closest("[data-plrevman]")){const n=parseInt($("plRMin").value,10);if(!(n>0&&n<=600)){notif("[ RÉVISIONS ]","Indique un nombre de minutes.");return}ajouterRev($("plRM2").value,n);rendreSys();return}
+  if(t=e.target.closest("[data-plurg]")){const u=P.urg.find(x=>x.id===t.dataset.plurg);if(!u||u.statut!=="active")return;const j0=joueur();u.statut="reussie";u.maj=Date.now();u.xpT=Date.now();
+    xpPlus(u.stat,u.xp,`Quête d'urgence : ${u.txt}`,u.xpT);sauver();sfx("or");notif("[ QUÊTE D'URGENCE ACCOMPLIE ]",`+${u.xp} XP ${STATS[u.stat].nom}`,true);apresGain(j0);verifTitres();majPastProg();rendreSys();return}
+  if(t=e.target.closest("[data-plboss]")){const mb=t.dataset.plboss;if(P.boss[mb]&&P.boss[mb].fait)return;const B=bossDu(mb),j0=joueur(),ti=Date.now();
+    P.boss[mb]={fait:1,t:ti,maj:ti};xpPlus("dis",300,`Boss vaincu : ${B.nom}`,ti);xpPlus("vit",100,`Boss vaincu : ${B.nom}`,ti+1);xpPlus("int",100,`Boss vaincu : ${B.nom}`,ti+2);
+    sauver();sfx("or");const f=document.createElement("div");f.className="plBossFx";f.innerHTML=`<b>BOSS VAINCU</b><span>${B.nom}</span>`;document.body.appendChild(f);setTimeout(()=>f.remove(),3200);
+    notif("[ BOSS VAINCU ]",`${B.nom} · +500 XP`,true);setTimeout(()=>apresGain(j0),3300);verifTitres();rendreSys();return}
+});
+/* touche P + bouton dans la barre */
+document.addEventListener("keydown",e=>{if(e.key.toLowerCase()!=="p"||e.metaKey||e.ctrlKey||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||""))return;if(sysVue)return;ouvrirSys("prog")});
+{const h=$("btnHisto");if(h&&!$("btnProg")){h.insertAdjacentHTML("afterend",`<button class="dockB" id="btnProg" title="Progression (P)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3 0-3-1-5 0-7Z"/></svg><span class="lb">PROGRESSION</span><span class="pastille" style="display:none"></span></button>`)}}
 
 /* ---------- EMPLOI DU TEMPS ----------
    Créneaux hebdomadaires (cours ou entreprise). Pendant un créneau, le personnage est animé en classe ou en vente. */
