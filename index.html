@@ -1013,7 +1013,64 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .hdSel{display:block;margin:0 0 8px;background:rgba(3,8,22,.85);border:1px solid rgba(var(--glowRGB),.35);color:var(--txt);padding:5px 8px;font:600 13px Rajdhani,sans-serif}
 .carteH.hdLarge{grid-column:1/-1}
 /* barre du haut : les libellés passent en icônes seules quand la place manque */
-@media(max-width:1640px){.dockB .lb{display:none}.dockB{padding:9px 11px}}
+
+
+/* ===== NAVIGATION · style « Fenêtres Système » ===== */
+#nav4{display:flex;gap:8px;align-items:center}
+#nav4 .navB{position:relative;display:flex;align-items:center;gap:9px;padding:10px 16px;margin:0;background:rgba(6,14,34,.7);color:var(--dim);
+  border:1px solid rgba(var(--glowRGB),.22);font:700 12.5px Rajdhani,sans-serif;letter-spacing:.2em;cursor:pointer;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);transition:color .2s,background .2s,box-shadow .2s}
+#nav4 .navB .ic{width:17px;height:17px;flex:none}
+#nav4 .navB .lb{display:inline!important;white-space:nowrap}
+#nav4 .navB:hover{color:var(--clair);border-color:rgba(var(--glowRGB),.5)}
+#nav4 .navB.on{color:#fff;border-color:var(--glow);background:linear-gradient(180deg,rgba(var(--glowRGB),.24),rgba(var(--glowRGB),.05));
+  box-shadow:inset 0 -2px 0 var(--glow),0 0 16px rgba(var(--glowRGB),.3)}
+#nav4 .navB.on .ic{filter:drop-shadow(0 0 5px var(--glow))}
+#nav4 .navB:focus-visible{outline:2px solid var(--clair);outline-offset:2px}
+#nav4 .kb{font:700 9.5px Rajdhani,sans-serif;letter-spacing:.06em;padding:1px 5px;border:1px solid currentColor;opacity:.5}
+#nav4 .pastille{position:static!important;display:inline-block;width:10px;height:10px;min-width:0;padding:0;margin:0 0 0 2px;border:0;
+  transform:none!important;animation:none;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#ff3d5a;font-size:0;color:transparent}
+#nav4 #btnDonjons.revOn .ic{color:#ffd36b;filter:drop-shadow(0 0 5px #ffb347)}
+/* écran moyen : on garde les noms, on retire les touches */
+@media(max-width:1500px){#nav4 .kb{display:none}#nav4 .navB{padding:10px 13px;letter-spacing:.14em}}
+@media(max-width:1260px){#nav4 .navB .lb{display:none!important}#nav4 .navB{padding:10px 12px}}
+
+/* ===== iPhone : barre d'onglets en bas de l'écran ===== */
+@media(max-width:700px){
+  #nav4{position:fixed;left:0;right:0;bottom:0;z-index:40;gap:0;justify-content:space-around;
+    padding:6px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(4,9,22,.96);border-top:1px solid rgba(var(--glowRGB),.3);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #nav4 .navB{flex:1;flex-direction:column;gap:4px;padding:6px 2px 4px;min-height:48px;clip-path:none;border:0;background:none;
+    font-size:9.5px;letter-spacing:.1em;box-shadow:none!important}
+  #nav4 .navB .lb{display:inline!important}
+  #nav4 .navB .ic{width:21px;height:21px}
+  #nav4 .navB.on{background:none;color:#fff}
+  #nav4 .navB.on::before{content:"";position:absolute;top:-6px;left:50%;width:28px;height:2px;margin-left:-14px;background:var(--glow);box-shadow:0 0 8px var(--glow)}
+  #nav4 .kb{display:none}
+  #nav4 .pastille{position:absolute!important;top:3px;left:calc(50% + 9px)}
+  .app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  #sysWin .cadreSys{margin-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+
+/* ===== AUJOURD'HUI ===== */
+.ajTete{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ajTete b{font:700 20px Rajdhani,sans-serif;letter-spacing:.06em;color:#fff}
+.ajSerie{font:700 13px Rajdhani,sans-serif;letter-spacing:.08em;color:#ffb347}
+.ajGrille{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.ajCase{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid rgba(var(--glowRGB),.25);background:rgba(3,8,22,.6)}
+.ajCase small{color:var(--dim);font-size:12px}
+.ajCase .btn{align-self:flex-start}
+.ajL{font:700 11px Rajdhani,sans-serif;letter-spacing:.2em;color:var(--glow)}
+.ajCr{font-size:13.5px;color:var(--txt)}.ajCr em{font-style:normal;color:#fff;font-weight:700;margin-right:4px}
+@media(max-width:700px){.ajGrille{grid-template-columns:1fr}}
+/* fenêtre ouverte : la barre du haut reste au-dessus pour changer d'onglet */
+body.sysOn .topbar{z-index:38}
+body.sysOn #sysWin{padding-top:calc(78px + env(safe-area-inset-top))}
+@media(max-width:700px){
+  body.sysOn .topbar{z-index:30}
+  body.sysOn #sysWin{padding-top:18px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  #sysWin .cadreSys{margin-bottom:0}
+}
 
 </style>
 </head>
@@ -2654,7 +2711,7 @@ appliquerTheme(true);majVue();rendre();
    Fusion : le journal des quêtes est réuni des deux côtés, le reste suit la version la plus récente. */
 const SB={url:"https://vildzxdbiayignkshcca.supabase.co",cle:"sb_publishable_NMxVL7Y8y3W8dvAnVHOcqg_k6lERTt-"};
 const URL_WEB="https://katbe-png.github.io/system/";
-const VERSION_APP="1796070152";
+const VERSION_APP="1796074326";
 /* App Mac : si une nouvelle version est en ligne, la page se recharge d'elle-même
    dès que la fenêtre n'est pas utilisée (l'app Mac a déjà téléchargé le fichier). */
 function verifVersion(){if(!/Electron/.test(navigator.userAgent))return;
@@ -3287,7 +3344,7 @@ const xpRev=m=>Math.max(5,Math.round(m*.6));
 function ajouterRev(mat,min,d){const P=PL(),t=Date.now(),j0=joueur();
   P.rev.push({id:"r"+plUid(),t,d:d||auj(),mat,min,xpT:t,maj:t});xpPlus("int",xpRev(min),`Révision : ${mat} (${fmtMin(min)})`,t);
   bonusSeries();sauver();sfx("valide");notif("[ DONJON DE RÉVISION ]",`${fmtMin(min)} sur ${mat} · +${xpRev(min)} XP Intelligence`,true);apresGain(j0)}
-function verifRev(){const e=revEnCours();if(!e)return;if(Date.now()>=e.debut+e.min*6e4){revSet(null);ajouterRev(e.mat,e.min,auj(new Date(e.debut)));if(sysVue==="prog")rendreSys()}}
+function verifRev(){const e=revEnCours();if(!e)return;if(Date.now()>=e.debut+e.min*6e4){revSet(null);ajouterRev(e.mat,e.min,auj(new Date(e.debut)));if(sysVue==="donjons"||sysVue==="quete")rendreSys()}}
 
 /* ---------- quêtes d'urgence ---------- */
 const URGENCES=[["Faire 50 pompes avant minuit","vit",70],["Faire 100 squats avant minuit","vit",70],["Tenir 3 min de gainage cumulé","vit",60],
@@ -3303,7 +3360,7 @@ function verifUrgences(){const P=PL(),a=auj(),h=new Date().getHours();let ch=fal
   const hs=plHash("urg"+a);
   if(a>="2026-11-30"&&hs%3===0&&h>=11+hs%8&&h<22&&!P.urg.some(u=>u.d===a)){const c=URGENCES[(hs>>>4)%URGENCES.length];
     P.urg.push({id:"urg-"+a,d:a,txt:c[0],stat:c[1],xp:c[2],statut:"active",maj:Date.now()});ch=true;
-    setTimeout(()=>{sfx("alerte");notif("[ QUÊTE D'URGENCE ]",`${c[0]} · avant minuit`,true);if(!sysVue){plOng="defis";ouvrirSys("prog")}},1200)}
+    setTimeout(()=>{sfx("alerte");notif("[ QUÊTE D'URGENCE ]",`${c[0]} · avant minuit`,true);if(!sysVue){qOnglet="boss";ouvrirSys("quetes")}},1200)}
   if(P.urg.length>120)P.urg=P.urg.slice(-120);return ch}
 
 /* ---------- boss du mois ---------- */
@@ -3358,19 +3415,17 @@ const TITRE_COND={"Éveillé":"Noter ta première activité","Chasseur assidu":"
 /* ---------- contrôle périodique ---------- */
 function verifPlus(){if(!etat)return;PL();verifRev();let ch=verifUrgences();ch=bonusSeries()||ch;ch=majQueteTabac()||ch;ch=majQueteVente()||ch;
   if(ch)sauver();verifTitres();majPastProg();verifBilan()}
-function majPastProg(){const b=$("btnProg");if(!b)return;const n=PL().urg.filter(u=>u.statut==="active").length+(revEnCours()?1:0),p=b.querySelector(".pastille");
-  p.style.display=n?"":"none";p.textContent=n||""}
-setInterval(()=>{try{verifPlus();if(sysVue==="prog"&&plOng==="rev"&&revEnCours()){const e=$("plChrono");if(e)e.textContent=chrono()}}catch(e){}},1000*5);
-setInterval(()=>{if(sysVue==="prog"&&plOng==="rev"){const e=$("plChrono");if(e)e.textContent=chrono()}},1000);
+function majPastProg(){if(typeof majPastNav==="function")majPastNav()}
+setInterval(()=>{try{verifPlus();if(sysVue==="donjons"&&dOng==="rev"&&revEnCours()){const e=$("plChrono");if(e)e.textContent=chrono()}}catch(e){}},1000*5);
+setInterval(()=>{if(sysVue==="donjons"&&dOng==="rev"){const e=$("plChrono");if(e)e.textContent=chrono()}},1000);
 setTimeout(()=>{try{verifPlus()}catch(e){}},2500);
 const chrono=()=>{const e=revEnCours();if(!e)return"";const r=Math.max(0,e.debut+e.min*6e4-Date.now());return String(Math.floor(r/6e4)).padStart(2,"0")+":"+String(Math.floor(r/1e3)%60).padStart(2,"0")};
 
 /* ---------- vues ---------- */
 let plOng="series",plSem=0,plTabac=false;
-function vueProg(){const O=[["series","SÉRIES"],["bilan","BILAN"],["titres","TITRES"],["ventes","VENTES"],["rev","RÉVISIONS"],["defis","DÉFIS"]];
-  const urg=PL().urg.some(u=>u.statut==="active");
+function vueProg(){if(!["series","bilan","histo","titres","ventes"].includes(plOng))plOng="series";const O=[["series","SÉRIES"],["bilan","BILAN"],["histo","HISTORIQUE"],["titres","TITRES"],["ventes","VENTES"]];const urg=false;
   return `<div class="qOnglets plOng">${O.map(([k,l])=>`<button class="${plOng===k?"on":""}" data-plong="${k}">${l}${k==="defis"&&urg?" <b class=\"plPt\">!</b>":""}</button>`).join("")}</div>
-  <div class="plCorps">${plOng==="series"?vueSeries():plOng==="bilan"?vueBilan():plOng==="titres"?vueTitres():plOng==="ventes"?vueVentes():plOng==="rev"?vueRev():vueDefis()}</div>`}
+  <div class="plCorps">${plOng==="series"?vueSeries():plOng==="bilan"?vueBilan():plOng==="titres"?vueTitres():plOng==="histo"?vueHisto():vueVentes()}</div>`}
 function carteSerie(S){const s=S.f(),suiv=S.pal.find(p=>p>s.n),max=suiv||S.pal[S.pal.length-1],pct=Math.min(100,s.n/max*100);
   const etat2=S.k==="entr"?(s.auj?"Semaine validée":`${s.cette}/2 séances cette semaine`):(s.auj?"Validé aujourd'hui":s.n?"À valider aujourd'hui":"");
   return `<div class="plSerie${s.n?" vive":""}${s.auj?" ok":""}"><div class="plFlam"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3 0-3-1-5 0-7Z"/></svg><b>${s.n}</b></div>
@@ -3433,7 +3488,7 @@ function vueDefis(){const P=PL(),a=auj(),act=P.urg.filter(u=>u.statut==="active"
 /* ---------- actions ---------- */
 document.addEventListener("click",e=>{let t;
   if(e.target.closest("#btnProg")){sfx("clic");ouvrirSys("prog");return}
-  if(sysVue!=="prog")return;const P=PL();
+  if(!["prog","quete","quetes","donjons"].includes(sysVue))return;const P=PL();
   if(t=e.target.closest("[data-plong]")){plOng=t.dataset.plong;if(plOng==="bilan")plSem=0;sfx("clic");rendreSys();return}
   if(t=e.target.closest("[data-plsem]")){plSem=Math.min(0,plSem+ +t.dataset.plsem);sfx("clic");rendreSys();return}
   if(t=e.target.closest("[data-pltab]")){const d=t.dataset.pltab;if(d==="annule")P.tabac=P.tabac.filter(x=>x!==auj());else if(!P.tabac.includes(d)){P.tabac.push(d);P.tabac.sort();sfx("valide")}
@@ -3475,7 +3530,7 @@ async function hdCharger(){if(hdCharge||Date.now()-hdEssai<60000)return;hdEssai=
   if(typeof sbRest!=="function"||!SYNC.sess)return;hdCharge=true;let ok=false;
   try{const [h,m]=await Promise.all([sbRest("GET","historique?select=jour,xp_total,xp_stats&order=jour.asc"),sbRest("GET","mouvements?select=jour,type,montant&order=jour.asc")]);
     if(Array.isArray(h)&&h.length){hdData={jours:h,mv:m||[]};hdSrc="base";hdT=Date.now();ok=true;try{localStorage.setItem("systeme_histo",JSON.stringify(hdData))}catch(e){}}}
-  catch(e){}finally{hdCharge=false;if(ok&&sysVue==="histo")setTimeout(()=>rendreSys(),0)}}
+  catch(e){}finally{hdCharge=false;if(ok&&(sysVue==="histo"||sysVue==="prog"))setTimeout(()=>rendreSys(),0)}}
 const hdNiv=xp=>{let reste=xp+203,n=1;while(reste>=besoin(n)&&n<500){reste-=besoin(n);n++}return n};
 function hdCourbe(pts,col,unite,id){if(pts.length<2)return`<p class="plVide">Pas encore assez de jours pour tracer une courbe.</p>`;
   const W=420,H=200,pg=38,pd=10,ph=12,pb=24,vs=pts.map(p=>p.v),mx=Math.max(...vs),mn=Math.min(0,...vs),et=mx-mn||1;
@@ -3521,11 +3576,74 @@ function blocDuree(){if(!hdData||hdSrc!=="base"||Date.now()-hdT>60000)setTimeout
     <div class="carteH hdLarge"><h4>ARGENT PAR MOIS</h4>${hdBarres(mois)}</div>
   </div>`}
 {const _vh=vueHisto;vueHisto=function(){return _vh()+blocDuree()}}
-document.addEventListener("click",e=>{if(sysVue!=="histo")return;const b=e.target.closest("[data-hdper]");if(b){hdPer=+b.dataset.hdper;sfx("clic");rendreSys()}});
+document.addEventListener("click",e=>{if(sysVue!=="histo"&&sysVue!=="prog")return;const b=e.target.closest("[data-hdper]");if(b){hdPer=+b.dataset.hdper;sfx("clic");rendreSys()}});
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("[data-hdstat]")){hdStat=e.target.value;e.target.blur();rendreSys()}});
 document.addEventListener("pointermove",e=>{const z=e.target.closest&&e.target.closest(".hdZone");if(!z)return;const s=z.closest("svg"),c=s.querySelector(".hdCroix"),p=s.querySelector(".hdPt");
   c.style.display=p.style.display="";c.setAttribute("x1",z.dataset.x);c.setAttribute("x2",z.dataset.x);p.setAttribute("cx",z.dataset.x);p.setAttribute("cy",z.dataset.y);
   const t=document.querySelector(`[data-hdtip="${s.dataset.hd}"]`);if(t)t.textContent=z.dataset.tip});
+
+/* ===== NAVIGATION : 4 onglets (Aujourd'hui, Quêtes, Donjons, Progression) ===== */
+let dOng="donjons";
+const NAV=[["btnQuete","AUJOURD'HUI","Q",["quete","penalite"]],["btnQuetes","QUÊTES","E",["quetes"]],["btnDonjons","DONJONS","D",["donjons"]],["btnProg","PROGRESSION","P",["prog","histo"]]];
+(function(){const dock=document.querySelector(".dock");if(!dock||$("nav4"))return;
+  const nav=document.createElement("nav");nav.id="nav4";nav.setAttribute("aria-label","Navigation");
+  for(const [id,lb,k] of NAV){const b=$(id);if(!b)continue;b.classList.add("navB");const l=b.querySelector(".lb");if(l)l.textContent=lb;
+    b.title=`${lb.charAt(0)+lb.slice(1).toLowerCase()} (${k})`;if(!b.querySelector(".kb"))b.insertAdjacentHTML("beforeend",`<span class="kb">${k}</span>`);
+    if(!b.querySelector(".pastille"))b.insertAdjacentHTML("beforeend",`<span class="pastille" style="display:none"></span>`);nav.appendChild(b)}
+  dock.prepend(nav);const h=$("btnHisto");if(h)h.style.display="none"})();
+/* l'ancien bouton Historique (touche H) ouvre l'historique dans PROGRESSION */
+document.addEventListener("click",e=>{if(e.target.closest("#btnHisto")){e.stopImmediatePropagation();e.preventDefault();plOng="histo";sfx("clic");ouvrirSys("prog")}},true);
+function majNav(){for(const [id,,,vues] of NAV){const b=$(id);if(b){const on=vues.includes(sysVue);b.classList.toggle("on",on);on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")}}}
+function majPastNav(){const set=(id,n)=>{const b=$(id);if(!b)return;const p=b.querySelector(".pastille");if(!p)return;p.style.display=n?"":"none";p.textContent=n>9?"9+":n||""};
+  try{const P=PL();set("btnQuetes",P.urg.filter(u=>u.statut==="active").length);
+    const prec=semCle(ajJours(lundiDe(auj()),-7)),dim=(new Date().getDay()===0&&new Date().getHours()>=19);
+    set("btnProg",(dim&&P.bilanVu!==semCle(auj()))||(!dim&&P.bilanVu!==prec&&prec>="2026-11-23")?1:0);
+    const bd=$("btnDonjons");if(bd)bd.classList.toggle("revOn",!!revEnCours())}catch(e){}}
+{const _r=rendreSys;rendreSys=function(...a){const r=_r.apply(this,a);majNav();majPastNav();return r}}
+if(typeof fermerSys==="function"){const _f=fermerSys;fermerSys=function(...a){const r=_f.apply(this,a);setTimeout(majNav,0);setTimeout(majNav,400);return r}}
+setInterval(()=>{try{majNav();majPastNav()}catch(e){}},5000);setTimeout(()=>{majNav();majPastNav()},1500);
+
+/* ---------- AUJOURD'HUI : en tête de la quête du jour ---------- */
+function blocAujourdhui(){const P=PL(),a=auj(),j=jourSem(),now=new Date();
+  const cr=edtSlots().filter(s=>s.j===j&&edtCetteSem(s,now)).sort((x,y)=>hm(x.d)-hm(y.d));
+  const urg=P.urg.filter(u=>u.statut==="active"),tab=P.tabac.includes(a),sq=SERIES[0].f(),rev=revEnCours();
+  const fin=new Date();fin.setHours(23,59,59,0);const rest=Math.max(0,fin-Date.now()),hh=Math.floor(rest/36e5),mm=Math.floor(rest/6e4)%60;
+  const date=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  return `<div class="ajTete"><b>${date.charAt(0).toUpperCase()+date.slice(1)}</b>${sq.n?`<span class="ajSerie" title="Série de quêtes du jour réussies">🔥 ${sq.n} jour${sq.n>1?"s":""} d'affilée</span>`:""}</div>
+  ${urg.map(u=>`<div class="qCarte plUrg"><span class="plTag">[ QUÊTE D'URGENCE ]</span><b>${esc(u.txt)}</b><p>Avant minuit · reste ${hh} h ${String(mm).padStart(2,"0")} · Récompense <b>+${u.xp} XP ${STATS[u.stat].nom}</b> · Échec <b>−${URG_PEN} XP</b></p><button class="btn plBig" data-plurg="${u.id}">ACCOMPLIE</button></div>`).join("")}
+  <div class="ajGrille">
+    <div class="ajCase"><span class="ajL">Emploi du temps</span>${cr.length?cr.map(s=>`<div class="ajCr"><em>${s.d}–${s.f}</em> ${esc(edtLib(s))}</div>`).join(""):`<div class="ajCr">Journée libre</div>`}</div>
+    <div class="ajCase"><span class="ajL">Sans fumer</span>${tab?`<div class="plOk">✓ Validé aujourd'hui</div>`:`<button class="btn plBig" data-pltab="${a}">JE N'AI PAS FUMÉ</button>`}<small>${SERIES[1].f().n} jour${SERIES[1].f().n>1?"s":""} d'affilée</small></div>
+    <div class="ajCase"><span class="ajL">Révision</span>${rev?`<div class="ajCr">Donjon en cours : ${esc(rev.mat)}</div><button class="btn" data-ajrev="1">VOIR LE CHRONO</button>`:`<button class="btn" data-ajrev="1">ENTRER DANS UN DONJON</button>`}</div>
+  </div>`}
+{const _vq=vueQuete;vueQuete=function(...a){return blocAujourdhui()+_vq.apply(this,a)}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-ajrev]")){dOng="rev";sfx("clic");ouvrirSys("donjons")}});
+
+/* ---------- QUÊTES : onglet Boss & urgences ---------- */
+{const _vqs=vueQuetes;vueQuetes=function(...a){
+  const urg=PL().urg.filter(u=>u.statut==="active").length;
+  if(qOnglet!=="boss"){const h=_vqs.apply(this,a);return h.replace('</div>',`<button class="" data-qonglet="boss">BOSS & URGENCES${urg?` · ${urg}`:""}</button></div>`)}
+  verifQuetes();const nbA=etat.quetes.filter(q=>q.statut==="active").length;
+  const ong=[["quetes",`QUÊTES${nbA?` · ${nbA}`:""}`],["journal","TERMINÉES"],["boss",`BOSS & URGENCES${urg?` · ${urg}`:""}`]];
+  return `<div class="qOnglets">${ong.map(([k,l])=>`<button class="${qOnglet===k?"on":""}" data-qonglet="${k}">${l}</button>`).join("")}</div>${vueDefis()}`}}
+
+/* ---------- DONJONS : onglet Révisions ---------- */
+{const _vd=vueDonjons;vueDonjons=function(...a){
+  const t=`<div class="qOnglets"><button class="${dOng==="donjons"?"on":""}" data-dong="donjons">DONJONS</button><button class="${dOng==="rev"?"on":""}" data-dong="rev">RÉVISIONS${revEnCours()?" · EN COURS":""}</button></div>`;
+  return t+(dOng==="rev"?vueRev():_vd.apply(this,a))}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dong]");if(b&&sysVue==="donjons"){dOng=b.dataset.dong;sfx("clic");rendreSys()}});
+
+/* ---------- les onglets restent cliquables par-dessus une fenêtre ouverte ---------- */
+{const _o=ouvrirSys;ouvrirSys=function(...a){document.body.classList.add("sysOn");const r=_o.apply(this,a);majNav();return r}}
+{const _f2=fermerSys;fermerSys=function(...a){const r=_f2.apply(this,a);if(!sysVue)document.body.classList.remove("sysOn");majNav();return r}}
+/* recliquer sur l'onglet ouvert le referme */
+let navAvant=null;document.addEventListener("pointerdown",e=>{if(e.target.closest("#nav4 .navB"))navAvant=sysVue},true);
+document.addEventListener("click",e=>{const b=e.target.closest("#nav4 .navB");if(!b)return;const avant=navAvant;navAvant=null;const n=NAV.find(x=>x[0]===b.id);
+  if(avant&&n&&n[3].includes(avant)&&!(b.id==="btnProg"&&avant==="histo")){e.stopImmediatePropagation();e.preventDefault();setTimeout(()=>{if(sysVue)fermerSys()},0)}},true);
+/* sur iPhone, la barre d'onglets vit en bas de l'écran, au-dessus des fenêtres */
+{const mq=matchMedia("(max-width:700px)"),place=()=>{const n=$("nav4"),d=document.querySelector(".dock");if(!n||!d)return;
+  if(mq.matches){if(n.parentNode!==document.body)document.body.appendChild(n)}else if(n.parentNode!==d)d.prepend(n)};
+ place();mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place)}
 
 /* ---------- EMPLOI DU TEMPS ----------
    Créneaux hebdomadaires (cours ou entreprise). Pendant un créneau, le personnage est animé en classe ou en vente. */
