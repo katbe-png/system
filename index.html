@@ -1001,6 +1001,20 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 @media(max-width:700px){.plDeux{grid-template-columns:1fr}.plXp{grid-template-columns:100px 1fr 64px}.plChr{font-size:48px}.plOng button{font-size:10px;letter-spacing:.06em;padding:9px 2px}}
 @media(prefers-reduced-motion:reduce){.plSerie.vive .plFlam svg,.plBossFx,.plPt{animation:none}}
 
+/* ===== HISTORIQUE SUR LA DURÉE ===== */
+.hdTete{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 4px}
+.hdTete h3{margin:0;font:700 18px Rajdhani,sans-serif;letter-spacing:.12em;color:#fff}
+.hdPer{display:flex;gap:4px}.hdPer button{padding:6px 10px;border:1px solid rgba(var(--glowRGB),.3);background:rgba(3,8,22,.6);color:var(--dim);font:600 12.5px Rajdhani,sans-serif;cursor:pointer}
+.hdPer button.on{color:#fff;border-color:var(--glow);background:rgba(var(--glowRGB),.18)}
+.hdSrc{margin:0 0 10px}
+.hdSvg{width:100%;height:auto;display:block;touch-action:pan-y}.hdSvg .g{stroke:rgba(160,200,255,.12)}.hdSvg .ax{font:500 10.5px Rajdhani,sans-serif;fill:#8193bd}
+.hdSvg .hdZone{fill:transparent;cursor:crosshair}.hdSvg .hdCroix{stroke:rgba(255,255,255,.35);stroke-dasharray:3 3}.hdSvg .hdPt{stroke:#0a1224;stroke-width:2}
+.hdTip{margin:6px 0 0;min-height:1.3em;color:var(--txt);font-size:13px}
+.hdSel{display:block;margin:0 0 8px;background:rgba(3,8,22,.85);border:1px solid rgba(var(--glowRGB),.35);color:var(--txt);padding:5px 8px;font:600 13px Rajdhani,sans-serif}
+.carteH.hdLarge{grid-column:1/-1}
+/* barre du haut : les libellés passent en icônes seules quand la place manque */
+@media(max-width:1640px){.dockB .lb{display:none}.dockB{padding:9px 11px}}
+
 </style>
 </head>
 <body>
@@ -2640,7 +2654,7 @@ appliquerTheme(true);majVue();rendre();
    Fusion : le journal des quêtes est réuni des deux côtés, le reste suit la version la plus récente. */
 const SB={url:"https://vildzxdbiayignkshcca.supabase.co",cle:"sb_publishable_NMxVL7Y8y3W8dvAnVHOcqg_k6lERTt-"};
 const URL_WEB="https://katbe-png.github.io/system/";
-const VERSION_APP="1795978611";
+const VERSION_APP="1796070152";
 /* App Mac : si une nouvelle version est en ligne, la page se recharge d'elle-même
    dès que la fenêtre n'est pas utilisée (l'app Mac a déjà téléchargé le fichier). */
 function verifVersion(){if(!/Electron/.test(navigator.userAgent))return;
@@ -3446,6 +3460,72 @@ document.addEventListener("click",e=>{let t;
 /* touche P + bouton dans la barre */
 document.addEventListener("keydown",e=>{if(e.key.toLowerCase()!=="p"||e.metaKey||e.ctrlKey||/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||""))return;if(sysVue)return;ouvrirSys("prog")});
 {const h=$("btnHisto");if(h&&!$("btnProg")){h.insertAdjacentHTML("afterend",`<button class="dockB" id="btnProg" title="Progression (P)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3 0-3-1-5 0-7Z"/></svg><span class="lb">PROGRESSION</span><span class="pastille" style="display:none"></span></button>`)}}
+
+/* ===== HISTORIQUE SUR LA DURÉE : lu dans la base Supabase (tables historique et mouvements), calculé en local si hors ligne ===== */
+let hdData=null,hdSrc="",hdPer=90,hdStat="tout",hdCharge=false,hdT=0;
+try{const c=JSON.parse(localStorage.getItem("systeme_histo")||"null");if(c){hdData=c;hdSrc="cache"}}catch(e){}
+const hdJour=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function hdLocal(){const J=[...etat.journal].sort((a,b)=>a.t-b.t);if(!J.length)return{jours:[],mv:[]};
+  const par={};for(const j of J){const d=hdJour(j.t);(par[d]=par[d]||[]).push(j)}
+  const jours=[];let d=hdJour(J[0].t),cum=0;const st={};
+  while(d<=auj()){for(const j of par[d]||[]){cum+=j.xp;st[j.stat]=(st[j.stat]||0)+j.xp}jours.push({jour:d,xp_total:cum,xp_stats:{...st}});d=ajJours(d,1)}
+  const mv=((etat.argent&&etat.argent.mouv)||[]).map(x=>({jour:x.d,type:x.type,montant:x.m}));return{jours,mv}}
+let hdEssai=0;
+async function hdCharger(){if(hdCharge||Date.now()-hdEssai<60000)return;hdEssai=Date.now();
+  if(typeof sbRest!=="function"||!SYNC.sess)return;hdCharge=true;let ok=false;
+  try{const [h,m]=await Promise.all([sbRest("GET","historique?select=jour,xp_total,xp_stats&order=jour.asc"),sbRest("GET","mouvements?select=jour,type,montant&order=jour.asc")]);
+    if(Array.isArray(h)&&h.length){hdData={jours:h,mv:m||[]};hdSrc="base";hdT=Date.now();ok=true;try{localStorage.setItem("systeme_histo",JSON.stringify(hdData))}catch(e){}}}
+  catch(e){}finally{hdCharge=false;if(ok&&sysVue==="histo")setTimeout(()=>rendreSys(),0)}}
+const hdNiv=xp=>{let reste=xp+203,n=1;while(reste>=besoin(n)&&n<500){reste-=besoin(n);n++}return n};
+function hdCourbe(pts,col,unite,id){if(pts.length<2)return`<p class="plVide">Pas encore assez de jours pour tracer une courbe.</p>`;
+  const W=420,H=200,pg=38,pd=10,ph=12,pb=24,vs=pts.map(p=>p.v),mx=Math.max(...vs),mn=Math.min(0,...vs),et=mx-mn||1;
+  const X=i=>pg+i*(W-pg-pd)/(pts.length-1),Y=v=>ph+(1-(v-mn)/et)*(H-ph-pb);
+  const gr=[0,.5,1].map(f=>mn+et*f);
+  const pas=Math.max(1,Math.ceil(pts.length/7));
+  const lig=pts.map((p,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join("");
+  return `<svg class="hdSvg" viewBox="0 0 ${W} ${H}" data-hd="${id}">
+    ${gr.map(v=>`<line x1="${pg}" x2="${W-pd}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${pg-6}" y="${Y(v)+4}" class="ax" text-anchor="end">${Math.round(v)}</text>`).join("")}
+    <path d="${lig}L${X(pts.length-1)},${Y(mn)}L${X(0)},${Y(mn)}Z" fill="${col}" opacity=".12"/>
+    <path d="${lig}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
+    ${pts.map((p,i)=>i%pas===0||i===pts.length-1?`<text x="${X(i)}" y="${H-8}" class="ax" text-anchor="${i===pts.length-1?"end":i===0?"start":"middle"}">${p.l}</text>`:"").join("")}
+    <line class="hdCroix" x1="0" x2="0" y1="${ph}" y2="${H-pb}" style="display:none"/><circle class="hdPt" r="5" fill="${col}" style="display:none"/>
+    ${pts.map((p,i)=>`<rect class="hdZone" x="${X(i)-(W-pg-pd)/(pts.length-1)/2}" y="0" width="${(W-pg-pd)/(pts.length-1)}" height="${H}" data-i="${i}" data-x="${X(i)}" data-y="${Y(p.v)}" data-tip="${esc(p.tip)}"/>`).join("")}
+  </svg>`}
+function hdBarres(mois){if(!mois.length)return`<p class="plVide">Aucun mouvement enregistré.</p>`;
+  const W=640,H=210,pg=46,pb=26,ph=14,mx=Math.max(1,...mois.flatMap(m=>[m.dep,m.ep])),bw=(W-pg-10)/mois.length,Y=v=>ph+(1-v/mx)*(H-ph-pb);
+  return `<svg class="hdSvg" viewBox="0 0 ${W} ${H}">${[0,.5,1].map(f=>`<line x1="${pg}" x2="${W-10}" y1="${Y(mx*f)}" y2="${Y(mx*f)}" class="g"/><text x="${pg-6}" y="${Y(mx*f)+4}" class="ax" text-anchor="end">${Math.round(mx*f)}</text>`).join("")}
+    ${mois.map((m,i)=>{const x=pg+i*bw,w=Math.min(26,bw*.32);return `<g><title>${m.nom} : ${eur(m.dep)} dépensés, ${eur(m.ep)} mis de côté</title>
+      <rect x="${x+bw/2-w-1}" y="${Y(m.dep)}" width="${w}" height="${Math.max(0,H-pb-Y(m.dep))}" rx="3" fill="#1e9fa8"/>
+      <rect x="${x+bw/2+1}" y="${Y(m.ep)}" width="${w}" height="${Math.max(0,H-pb-Y(m.ep))}" rx="3" fill="#9085e9"/>
+      <text x="${x+bw/2}" y="${H-8}" class="ax" text-anchor="middle">${m.court}</text></g>`}).join("")}</svg>
+    <div class="leg"><span><i style="background:#1e9fa8"></i>Dépensé</span><span><i style="background:#9085e9"></i>Mis de côté (livrets, Bitcoin)</span></div>`}
+function blocDuree(){if(!hdData||hdSrc!=="base"||Date.now()-hdT>60000)setTimeout(hdCharger,0);const D=hdData&&hdData.jours&&hdData.jours.length?hdData:hdLocal();
+  const lim=hdPer?ajJours(auj(),-hdPer+1):"0000",J=D.jours.filter(j=>j.jour>=lim);
+  const lab=d=>{const x=new Date(d+"T12:00:00");return x.getDate()+"/"+(x.getMonth()+1)};
+  const niv=J.map(j=>({l:lab(j.jour),v:hdNiv(+j.xp_total),tip:`${lab(j.jour)} : niveau ${hdNiv(+j.xp_total)} · ${j.xp_total} XP au total`}));
+  const nomS=k=>(STATS[k]&&STATS[k].nom)||(typeof GRP!=="undefined"&&GRP[k]&&GRP[k].nom)||k;
+  const sts=[...new Set(D.jours.flatMap(j=>Object.keys(j.xp_stats||{})))].filter(k=>STATS[k]||(typeof GRP!=="undefined"&&GRP[k]));
+  if(hdStat!=="tout"&&!sts.includes(hdStat))hdStat="tout";
+  const vx=j=>hdStat==="tout"?+j.xp_total:+((j.xp_stats||{})[hdStat]||0);
+  const xs=J.map(j=>({l:lab(j.jour),v:vx(j),tip:`${lab(j.jour)} : ${vx(j)} XP ${hdStat==="tout"?"au total":"en "+nomS(hdStat)}`}));
+  const mm={};for(const m of D.mv){if(!m.jour||m.jour<lim)continue;const k=m.jour.slice(0,7);mm[k]=mm[k]||{dep:0,ep:0};
+    if(m.type==="out")mm[k].dep+=+m.montant;if(m.type==="ep")mm[k].ep+=+m.montant;}
+  const mois=Object.keys(mm).sort().map(k=>{const x=new Date(k+"-15T12:00:00");return{nom:x.toLocaleDateString("fr-FR",{month:"long",year:"numeric"}),court:x.toLocaleDateString("fr-FR",{month:"short"}),dep:Math.round(mm[k].dep),ep:Math.round(mm[k].ep)}});
+  const per=[[30,"1 mois"],[90,"3 mois"],[365,"1 an"],[0,"Depuis le début"]];
+  return `<div class="hdTete"><h3>Sur la durée</h3><div class="hdPer">${per.map(([v,n])=>`<button class="${hdPer===v?"on":""}" data-hdper="${v}">${n}</button>`).join("")}</div></div>
+  <p class="sysSous hdSrc">${hdSrc==="base"?"Données lues dans ta base Supabase.":"Calculé sur cet appareil."}${hdCharge?" Mise à jour…":""}</p>
+  <div class="histoGrid">
+    <div class="carteH"><h4>NIVEAU</h4>${hdCourbe(niv,"#ffd36b","","niv")}<p class="hdTip" data-hdtip="niv">Survole la courbe pour voir le détail d'un jour.</p></div>
+    <div class="carteH"><h4>XP CUMULÉE</h4><select class="hdSel" data-hdstat="1"><option value="tout">Toutes les stats</option>${sts.map(k=>`<option value="${k}" ${hdStat===k?"selected":""}>${nomS(k)}</option>`).join("")}</select>
+      ${hdCourbe(xs,"#7fd4ff","","xp")}<p class="hdTip" data-hdtip="xp">Survole la courbe pour voir le détail d'un jour.</p></div>
+    <div class="carteH hdLarge"><h4>ARGENT PAR MOIS</h4>${hdBarres(mois)}</div>
+  </div>`}
+{const _vh=vueHisto;vueHisto=function(){return _vh()+blocDuree()}}
+document.addEventListener("click",e=>{if(sysVue!=="histo")return;const b=e.target.closest("[data-hdper]");if(b){hdPer=+b.dataset.hdper;sfx("clic");rendreSys()}});
+document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("[data-hdstat]")){hdStat=e.target.value;e.target.blur();rendreSys()}});
+document.addEventListener("pointermove",e=>{const z=e.target.closest&&e.target.closest(".hdZone");if(!z)return;const s=z.closest("svg"),c=s.querySelector(".hdCroix"),p=s.querySelector(".hdPt");
+  c.style.display=p.style.display="";c.setAttribute("x1",z.dataset.x);c.setAttribute("x2",z.dataset.x);p.setAttribute("cx",z.dataset.x);p.setAttribute("cy",z.dataset.y);
+  const t=document.querySelector(`[data-hdtip="${s.dataset.hd}"]`);if(t)t.textContent=z.dataset.tip});
 
 /* ---------- EMPLOI DU TEMPS ----------
    Créneaux hebdomadaires (cours ou entreprise). Pendant un créneau, le personnage est animé en classe ou en vente. */
