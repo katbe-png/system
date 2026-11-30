@@ -1072,6 +1072,15 @@ body.sysOn #sysWin{padding-top:calc(78px + env(safe-area-inset-top))}
   #sysWin .cadreSys{margin-bottom:0}
 }
 
+/* ===== ÉCONOMIE D'ÉNERGIE ===== */
+/* app en arrière-plan : toutes les animations en pause */
+body.calme *,body.calme *::before,body.calme *::after{animation-play-state:paused!important}
+/* une fenêtre Système recouvre l'écran : le décor derrière s'arrête */
+body.sysOn .auraBase,body.sysOn .yeux,body.sysOn #holo,body.sysOn #holoEdt,body.sysOn #holoEntr,body.sysOn #holoArg,
+body.sysOn #holoArg .haP,body.sysOn .holoVitre::before,body.sysOn .case.sss .slot,body.sysOn .sol{animation-play-state:paused!important}
+/* mode éco (sur batterie) : décor immobile */
+body.eco #holo,body.eco #holoEdt,body.eco #holoEntr,body.eco #holoArg,body.eco #holoArg .haP,body.eco .holoVitre::before,body.eco .yeux{animation:none!important}
+
 </style>
 </head>
 <body>
@@ -1750,10 +1759,16 @@ $("plSvg").addEventListener("mouseleave",()=>bulle.style.opacity=0);
 (()=>{const c=$("particules"),x=c.getContext("2d");let W,H,P=[];
   const tail=()=>{W=c.width=innerWidth;H=c.height=innerHeight};tail();addEventListener("resize",tail);
   for(let i=0;i<70;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,v:Math.random()*.35+.08,a:Math.random()});
-  (function f(){x.clearRect(0,0,W,H);const col=cote==="esprit"?"#cbbcff":THEME.clair;
-    for(const p of P){p.y-=p.v;p.a+=.01;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+  /* économie d'énergie : 30 images/s (15 en mode éco, 35 particules), arrêt complet quand l'app est cachée, en arrière-plan ou recouverte */
+  let der=0,enCours=false,minuteur=0;
+  function f(t){enCours=false;if(ecoPause()){x.clearRect(0,0,W,H);return}
+    const eco=ecoActif(),pas=eco?66:33;if(t-der<pas-2){enCours=true;requestAnimationFrame(f);return}
+    const k=der?Math.min(4,(t-der)/16.7):1;der=t;x.clearRect(0,0,W,H);const col=cote==="esprit"?"#cbbcff":THEME.clair,n=eco?35:P.length;
+    for(let i=0;i<n;i++){const p=P[i];p.y-=p.v*k;p.a+=.01*k;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
     x.globalAlpha=.35+.35*Math.sin(p.a);x.fillStyle=col;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
-    requestAnimationFrame(f)})();
+    enCours=true;requestAnimationFrame(f)}
+  window.partRelance=()=>{if(!enCours&&!ecoPause()){enCours=true;der=0;requestAnimationFrame(f)}};
+  setTimeout(partRelance,0);clearInterval(minuteur);minuteur=setInterval(partRelance,1000)
 })();
 
 /* ================= INVENTAIRE ================= */
@@ -2711,7 +2726,7 @@ appliquerTheme(true);majVue();rendre();
    Fusion : le journal des quêtes est réuni des deux côtés, le reste suit la version la plus récente. */
 const SB={url:"https://vildzxdbiayignkshcca.supabase.co",cle:"sb_publishable_NMxVL7Y8y3W8dvAnVHOcqg_k6lERTt-"};
 const URL_WEB="https://katbe-png.github.io/system/";
-const VERSION_APP="1796074326";
+const VERSION_APP="1796077508";
 /* App Mac : si une nouvelle version est en ligne, la page se recharge d'elle-même
    dès que la fenêtre n'est pas utilisée (l'app Mac a déjà téléchargé le fichier). */
 function verifVersion(){if(!/Electron/.test(navigator.userAgent))return;
@@ -3716,6 +3731,23 @@ function majHoloEntr(){const h=$("holoEntr");if(!h)return;let s=null;try{s=seanc
 document.addEventListener("click",e=>{if(e.target.closest("#holoEntr")){sfx("clic");qEdit=false;ouvrirSys("entr")}});
 {const _r=rendreSys;rendreSys=function(...a){_r.apply(this,a);majHoloEntr()}}
 setInterval(majHoloEntr,30000);setTimeout(majHoloEntr,900);
+
+/* ===== ÉCONOMIE D'ÉNERGIE =====
+   - fenêtre cachée, en arrière-plan ou recouverte par une fenêtre Système : tout ce qui bouge se met en pause
+   - sur batterie (ou réduction des animations demandée par le système) : mode éco, moins d'images par seconde, plus de flou en direct */
+const ECO={batt:false,force:localStorage.getItem("systeme_eco")};
+function ecoActif(){return ECO.force==="1"||(ECO.force!=="0"&&(ECO.batt||matchMedia("(prefers-reduced-motion: reduce)").matches))}
+function ecoPause(){return document.hidden||!document.hasFocus()||document.body.classList.contains("sysOn")}
+/* animations SVG du personnage (aura, corps) : en pause dès que personne ne les voit */
+function ecoSvg(){const stop=ecoPause()||ecoActif(),vus=new Set();
+  for(const id of["svgCorps","auraP"]){const e=document.getElementById(id),s=e&&(e.tagName==="svg"?e:e.ownerSVGElement);if(s)vus.add(s)}
+  for(const s of vus){try{if(stop&&!s.animationsPaused())s.pauseAnimations();else if(!stop&&s.animationsPaused())s.unpauseAnimations()}catch(e){}}}
+function ecoMaj(){const b=document.body;if(!b)return;const e=ecoActif(),c=document.hidden||!document.hasFocus();
+  if(b.classList.contains("eco")!==e)b.classList.toggle("eco",e);if(b.classList.contains("calme")!==c)b.classList.toggle("calme",c);ecoSvg()}
+setInterval(ecoMaj,1000);
+["focus","blur","visibilitychange"].forEach(ev=>addEventListener(ev,()=>{ecoMaj();if(typeof partRelance==="function")partRelance()}));
+try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{ECO.batt=!b.charging;ecoMaj()};f();b.addEventListener("chargingchange",f)})}catch(e){}
+ecoMaj();
 
 </script>
 </body>
