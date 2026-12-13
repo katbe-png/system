@@ -1081,6 +1081,139 @@ body.sysOn #holoArg .haP,body.sysOn .holoVitre::before,body.sysOn .case.sss .slo
 /* mode éco (sur batterie) : décor immobile */
 body.eco #holo,body.eco #holoEdt,body.eco #holoEntr,body.eco #holoArg,body.eco #holoArg .haP,body.eco .holoVitre::before,body.eco .yeux{animation:none!important}
 
+
+/* ===== SALLE : saisie des perfs sur téléphone ===== */
+@media(max-width:700px){
+  .exo .perfs{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto;align-items:end;gap:6px;width:100%;padding:8px 0 4px}
+  .exo .perfs i{padding-bottom:16px}
+  .exo .pf,.qCarte .exo .pf{width:100%}
+  .exo .pf input,.qCarte .exo .pf input{width:100%;min-height:50px;padding:10px 4px;font-size:19px;border-radius:0;touch-action:manipulation}
+  .exo .pf span{font-size:10.5px}
+  .exo .pdc{height:50px;min-width:50px;align-self:start;touch-action:manipulation}
+  .exo .cb{min-width:34px;min-height:34px;touch-action:manipulation}
+}
+
+/* ===================================================================
+   STYLE PRO (façon macOS / iOS) — Mac d'abord (écrans de plus de 700 px)
+   Le personnage, les hologrammes et toutes les fonctions restent identiques :
+   seuls les couleurs, la police et l'habillage des fenêtres changent.
+   =================================================================== */
+@media(min-width:701px){
+  :root,html{--bg:#000!important;--bg1:#1c1c1e!important;--bg2:#0b0b0c!important;--line:rgba(255,255,255,.12)!important;
+    --glow:#0a84ff!important;--glowRGB:10,132,255!important;--clair:#f5f5f7!important;--panRGB:28,28,30!important;
+    --txt:#f5f5f7!important;--dim:#98989d!important;--gold:#ffd60a!important;--green:#30d158!important;--red:#ff453a!important;
+    --pro-carte:#1c1c1e;--pro-carte2:#2c2c2e;--pro-carte3:#3a3a3c;--pro-sep:rgba(84,84,88,.55);--pro-bleu:#0a84ff;--pro-vert:#30d158;--pro-orange:#ff9f0a}
+  body,body.esprit{background:radial-gradient(ellipse at 32% 42%,#16171a 0%,#0a0a0b 50%,#000 85%)!important;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif!important;-webkit-font-smoothing:antialiased}
+  body *:not(svg):not(svg *){font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif!important;letter-spacing:normal!important;text-shadow:none!important}
+  body::after{display:none!important}
+
+  /* --- barre du haut : barre d'outils macOS --- */
+  .topbar{background:rgba(22,22,24,.78)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:.5px solid var(--pro-sep)!important;box-shadow:none!important}
+  .marque{font-weight:600!important;font-size:15px!important;color:#f5f5f7!important}
+  .marque svg{filter:none!important}
+  .seg{background:rgba(118,118,128,.24)!important;border:0!important;border-radius:9px!important;padding:2px!important;gap:0!important}
+  .onglet{background:transparent!important;border:0!important;border-radius:7px!important;color:#f5f5f7!important;font-weight:500!important;font-size:13px!important;
+    padding:5px 18px!important;box-shadow:none!important;clip-path:none!important}
+  .onglet.on{background:#636366!important;box-shadow:0 3px 8px rgba(0,0,0,.25)!important}
+  .onglet::after,.onglet.on::after{display:none!important}
+  .joueurB *{color:#f5f5f7}
+  .jbNiv small,.jbXpT{color:var(--dim)!important;font-weight:500!important}
+  .jbNiv b{font-weight:700!important}
+  .jbRang{filter:none!important}
+  .jbXp{border-radius:3px!important;overflow:hidden;background:rgba(118,118,128,.3)!important;border:0!important;height:5px!important}
+  .jbXp i{background:var(--pro-bleu)!important;box-shadow:none!important;border-radius:3px}
+  #nav4 .navB,.dockB{background:transparent!important;border:0!important;border-radius:8px!important;clip-path:none!important;color:#d1d1d6!important;
+    font-weight:500!important;font-size:13px!important;box-shadow:none!important;padding:7px 12px!important}
+  #nav4 .navB:hover,.dockB:hover{background:rgba(255,255,255,.08)!important}
+  #nav4 .navB.on{background:rgba(10,132,255,.18)!important;color:var(--pro-bleu)!important;box-shadow:none!important}
+  #nav4 .navB.on .ic{filter:none!important}
+  #nav4 .kb{border-radius:4px;opacity:.45;font-size:10px!important}
+  #nav4 .pastille{clip-path:none!important;border-radius:50%!important;width:8px!important;height:8px!important;background:var(--red)!important}
+  .dockB.ico{width:34px;height:34px}
+  .sepD{background:var(--pro-sep)!important}
+
+  /* --- panneau STATUS (à droite du personnage) --- */
+  #panneau .fen{background:rgba(28,28,30,.86)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:.5px solid var(--pro-sep)!important;
+    border-radius:18px!important;box-shadow:0 20px 50px rgba(0,0,0,.45)!important;clip-path:none!important}
+  #panneau .fen::before,#panneau .fen::after{display:none!important}
+  .titreF{font-weight:700!important;font-size:22px!important;color:#f5f5f7!important}
+  .rg,.rg *{border-radius:5px!important;box-shadow:none!important}
+  .btnSys{border-radius:10px!important}
+
+  /* --- boutons --- */
+  .btn{background:rgba(10,132,255,.16)!important;color:var(--pro-bleu)!important;border:0!important;border-radius:10px!important;
+    font-weight:600!important;font-size:14px!important;box-shadow:none!important;clip-path:none!important;padding:9px 16px!important}
+  .btn:hover{background:rgba(10,132,255,.26)!important}
+  .btn.valider,.btn.plBig{background:var(--pro-bleu)!important;color:#fff!important}
+  .btn.conf,.btn.danger{background:rgba(255,69,58,.16)!important;color:var(--red)!important}
+
+  /* --- fenêtres (quête, entraînement, argent, inventaire…) : feuille macOS --- */
+  #sysWin,#invWin{background:rgba(0,0,0,.45)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .cadreInv,.cadreSys{background:#1c1c1e!important;border:.5px solid rgba(255,255,255,.14)!important;border-radius:20px!important;
+    box-shadow:0 30px 80px rgba(0,0,0,.6)!important;clip-path:none!important;outline:0!important}
+  .cadreInv::before,.cadreInv::after,.cadreSys::before,.cadreSys::after{display:none!important}
+  .coinTech,.barreHaut,.barreBas{display:none!important}
+  .titreInv{background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;color:#f5f5f7!important;
+    font-weight:700!important;font-size:24px!important;text-align:left!important;padding:22px 28px 6px!important;margin:0!important;width:auto!important}
+  .titreInv::before,.titreInv::after{display:none!important}
+  .fermerInv{width:30px!important;height:30px!important;border-radius:50%!important;border:0!important;background:rgba(118,118,128,.28)!important;
+    color:#d1d1d6!important;font-size:15px!important;box-shadow:none!important;top:18px!important;right:18px!important}
+  .fermerInv:hover{background:rgba(118,118,128,.45)!important}
+  #sysWin.rouge .cadreSys{border-color:rgba(255,69,58,.6)!important;box-shadow:0 30px 80px rgba(255,69,58,.18)!important}
+
+  /* --- onglets internes : contrôle segmenté --- */
+  .qOnglets,.fyTabs,.hdPer{background:rgba(118,118,128,.24)!important;border:0!important;border-radius:9px!important;padding:2px!important;gap:0!important;
+    display:inline-flex!important;width:auto!important}
+  .qOnglets button,.fyTabs button,.hdPer button{background:transparent!important;border:0!important;border-radius:7px!important;color:#f5f5f7!important;
+    font-weight:500!important;font-size:13px!important;padding:5px 14px!important;box-shadow:none!important;clip-path:none!important}
+  .qOnglets button.on,.fyTabs button.on,.hdPer button.on{background:#636366!important;box-shadow:0 3px 8px rgba(0,0,0,.25)!important}
+
+  /* --- cartes et listes --- */
+  .qCarte,.ajCase,.carteH,.fyCard,.fyCpt>div,.plObj,.tache,.exo,.qLigne,.agTx,.plLi{background:var(--pro-carte2)!important;border:0!important;
+    border-radius:12px!important;box-shadow:none!important;clip-path:none!important}
+  .qCarte.active{box-shadow:inset 0 0 0 1px rgba(10,132,255,.5)!important}
+  .exo.fait,.tache.fait{background:rgba(48,209,88,.10)!important}
+  .ajL,.sec,.plH{color:var(--dim)!important;font-weight:600!important;font-size:12px!important}
+  .qType{color:var(--dim)!important;font-weight:600!important}
+  .tache .cb,.exo .cb,.cb{border-radius:50%!important;border:1.5px solid rgba(235,235,245,.3)!important;background:transparent!important;box-shadow:none!important}
+  .tache.fait .cb,.exo.fait .cb{background:var(--pro-vert)!important;border-color:var(--pro-vert)!important;color:#fff!important}
+
+  /* --- champs de saisie --- */
+  #sysWin input,#sysWin select,#sysWin textarea,#invWin input,#invWin select,#modal input,#modal select{background:var(--pro-carte3)!important;
+    border:0!important;border-radius:8px!important;color:#f5f5f7!important;box-shadow:none!important}
+  #sysWin input:focus,#sysWin select:focus,#invWin input:focus{box-shadow:0 0 0 3px rgba(10,132,255,.45)!important}
+
+  /* --- inventaire --- */
+  .sw{background:rgba(118,118,128,.24)!important;border:0!important;border-radius:9px!important;padding:2px!important;display:inline-flex!important}
+  .sw button{background:transparent!important;border:0!important;border-radius:7px!important;color:#f5f5f7!important;font-weight:500!important;font-size:13px!important;padding:5px 14px!important}
+  .sw button.on{background:#636366!important}
+  .icoCat{border-radius:8px!important;border:0!important;background:var(--pro-carte2)!important;box-shadow:none!important}
+  .icoCat.on{background:rgba(10,132,255,.22)!important;box-shadow:inset 0 0 0 1px rgba(10,132,255,.6)!important}
+  .panneauGrille{background:var(--pro-carte2)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+  .nomCat{color:var(--dim)!important;font-weight:600!important;font-size:12px!important}
+  .slot{border-radius:12px!important;border:0!important;background:var(--pro-carte3)!important;box-shadow:none!important;clip-path:none!important}
+  .slot.videS{background:rgba(118,118,128,.12)!important}
+  .case.sel .slot{box-shadow:0 0 0 2px var(--pro-bleu)!important}
+  .case.ajout .slot{border:1.5px dashed rgba(235,235,245,.25)!important;background:transparent!important}
+  .fen.detail{background:var(--pro-carte2)!important;border:0!important;border-radius:16px!important;box-shadow:none!important;clip-path:none!important}
+  .fen.detail::before,.fen.detail::after{display:none!important}
+  .fen.detail .grand{border-radius:12px!important;border:0!important;overflow:hidden;box-shadow:none!important}
+  .lienAjout{background:rgba(10,132,255,.16)!important;color:var(--pro-bleu)!important;border-radius:10px!important;font-weight:600!important;font-size:14px!important}
+
+  /* --- notifications : bannière macOS --- */
+  .notif{background:rgba(44,44,46,.92)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:.5px solid rgba(255,255,255,.14)!important;
+    border-radius:14px!important;box-shadow:0 12px 32px rgba(0,0,0,.45)!important;text-align:left!important;clip-path:none!important}
+
+  /* --- progression --- */
+  .plChiffres>div{background:var(--pro-carte2)!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+  .plSemNav button{border-radius:50%!important;width:32px;height:32px;padding:0!important}
+
+  /* --- personnage : flèches et aide --- */
+  .fleche{border-radius:50%!important;background:rgba(118,118,128,.24)!important;border:0!important;clip-path:none!important;box-shadow:none!important}
+  .aide{color:var(--dim)!important;text-transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -2547,7 +2680,7 @@ function vueEntrainement(){
   </div>${vueDernieres()}`;
 }
 function champsPerf(e,L){
-  const ch=(k,lab,ph)=>`<label class="pf"><input data-qf="${e.id}|${k}" value="${esc(e[k]??"")}" placeholder="${esc(ph??"")}" inputmode="decimal"><span>${lab}</span></label>`;
+  const ch=(k,lab,ph)=>`<label class="pf"><input data-qf="${e.id}|${k}" value="${esc(e[k]??"")}" placeholder="${esc(ph??"")}" inputmode="decimal" enterkeyhint="next" autocomplete="off"><span>${lab}</span></label>`;
   if(estCardio(e.nom))return `<div class="perfs">${ch("km","km",L.km)}${ch("min","min",L.min)}</div>`;
   return `<div class="perfs">${ch("reps","reps",L.reps)}<i>×</i>${ch("series","séries",L.series)}<i>×</i>
     ${ch("kg",e.pdc?"+ kg":"kg",L.kg)}<button class="pdc ${e.pdc?"on":""}" data-qpdc="${e.id}" title="Poids du corps (ajoute des kg si tu es lesté)">PDC</button></div>`;
@@ -2677,7 +2810,6 @@ function animExo(s){
   const e=s.exos.find(x=>!x.fait);if(!e)return"";
   const A=ANIMS.find(a=>a.re.test(e.nom));if(!A)return"";
   const neuf=_animVu!==s.id+e.id;_animVu=s.id+e.id;
-  if(neuf)setTimeout(()=>{const c=$("sysCorps");if(c)c.scrollTop=0},30);
   return `<div class="animEx ${neuf?"intro":""}" style="--f:${A.f};--z:${A.z}"><div class="cam">
     <img class="h" src="data:image/webp;base64,${A.img[0]}" alt=""><img class="b" src="data:image/webp;base64,${A.img[1]}" alt=""></div><i class="cut"></i>
     <i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><i class="pt p4"></i>
@@ -3169,6 +3301,22 @@ function importNov26b(){const A=(agMv(),etat.argent),sup=new Set(A.suppr||[]),id
   for(const [id,v] of [["bleu",0.83],["jeune",65.74]]){const l=agLivrets().find(x=>x.id===id);if(l&&!l.nov26c){l.solde=v;l.hist=[...(l.hist||[]),{t:Date.now(),solde:v}].slice(-60);l.nov26c=1;l._maj=Date.now();n++}}
   if(n){A.mouv.sort((x,y)=>x.t-y.t);sauver();invalider&&invalider()}}
 
+/* ===== Import du 03/12 : opérations du 30/11 comptées au 1er décembre ===== */
+const IMPORT_DEC26=[
+ ["12-01","in",500,"Salaire SARL M3C","Salaire"],["12-01","out",4.5,"Frais de virement émis","Autre"],
+ ["12-01","out",65.14,"Leclerc Rosières-près-Troyes","Nourriture"],["12-01","out",33.3,"O'Tacos Pont-Sainte-Marie","Sorties"],
+ ["12-01","out",25.15,"Buffalo Grill Saint-Parres","Sorties"],["12-01","out",8.79,"McDonald's St-Parres","Nourriture"],
+ ["12-01","out",15.05,"Quick Troyes","Nourriture"],["12-01","ep",20.16,"Bitstack","Bitcoin"],["12-01","out",21.6,"Claude (Anthropic)","Abonnements"],
+ ["12-02","out",1.1,"Dallmayr Troyes","Nourriture"],["12-02","out",403.76,"Auto Casse Rosières-près-Troyes","Voiture"],
+ ["12-02","out",0.6,"Dallmayr Troyes","Nourriture"],["12-02","out",0.6,"Dallmayr Troyes","Nourriture"],["12-02","out",6.3,"Five Pizza Troyes","Nourriture"]];
+function importDec26(){const A=(agMv(),etat.argent),sup=new Set(A.suppr||[]),ids=new Set(A.mouv.map(m=>m.id));let n=0;
+  IMPORT_DEC26.forEach((r,i)=>{const id="dec26_"+i;if(ids.has(id)||sup.has(id))return;
+    A.mouv.push({id,t:new Date("2026-"+r[0]+"T12:00:00").getTime()+i,d:"2026-"+r[0],type:r[1],m:r[2],lib:r[3],cat:r[4],imp:1});n++});
+  // soldes réels relevés le 03/12 à 8h59
+  const c=agCC();if(!c.dec26){c.solde=384.74;c.dec26=1;c._maj=Date.now();n++}
+  for(const [id,v] of [["bleu",0.83],["jeune",115.74]]){const l=agLivrets().find(x=>x.id===id);if(l&&!l.dec26){l.solde=v;l.hist=[...(l.hist||[]),{t:Date.now(),solde:v}].slice(-60);l.dec26=1;l._maj=Date.now();n++}}
+  if(n){A.mouv.sort((x,y)=>x.t-y.t);sauver();invalider&&invalider()}}
+
 /* ===== Graphiques ===== */
 function svgAire(mois){const W=640,H=168,top=26,bas=20,gauche=36,droite=8;
   const D=mois.map(c=>({c,...agMois(c)})),mx=Math.max(50,...D.map(d=>Math.max(d.in,d.out)));
@@ -3191,7 +3339,7 @@ function vagues(){return `<svg viewBox="0 0 300 110" preserveAspectRatio="none" 
 
 /* ===== Vue ===== */
 function vueArgent(){
-  if(!agSel)agSel=moisCle();importNov26();importOct26();importNov26b();importBTC1();ccRattraper();chargerBTC();
+  if(!agSel)agSel=moisCle();importNov26();importOct26();importNov26b();importBTC1();importDec26();ccRattraper();chargerBTC();
   const M=agMois(agSel),Mp=agMois(moisDecale(agSel,-1)),f=val("fin"),bud=+(etat.argent&&etat.argent.budget)||0;
   const mois=[];for(let k=11;k>=0;k--)mois.push(moisDecale(moisCle(),-k));
   const tabs=`<div class="fyTabs">${[["dash","Vue d'ensemble"],["mv","Mouvements"],["cpt","Comptes"]].map(([k,n])=>`<button class="${agOng===k?"on":""}" data-agong="${k}">${n}</button>`).join("")}
@@ -3749,6 +3897,29 @@ setInterval(ecoMaj,1000);
 try{navigator.getBattery&&navigator.getBattery().then(b=>{const f=()=>{ECO.batt=!b.charging;ecoMaj()};f();b.addEventListener("chargingchange",f)})}catch(e){}
 ecoMaj();
 
+
+/* ===== SALLE : l'écran ne remonte plus en haut quand il se met à jour ===== */
+{let _cleVue="";const _rs=rendreSys;rendreSys=function(...a){
+  const c=document.getElementById("sysCorps"),w=document.getElementById("sysWin");
+  const cle=sysVue+"|"+(typeof qOnglet!=="undefined"?qOnglet:"")+"|"+(typeof qEdit!=="undefined"?qEdit:"");
+  const garder=cle===_cleVue,sc=c?c.scrollTop:0,sw=w?w.scrollTop:0,sd=(document.scrollingElement||document.body).scrollTop;
+  const r=_rs.apply(this,a);_cleVue=cle;
+  if(garder){const remettre=()=>{if(c)c.scrollTop=sc;if(w)w.scrollTop=sw;(document.scrollingElement||document.body).scrollTop=sd};remettre();requestAnimationFrame(remettre)}
+  return r}}
+/* touche « suivant » du clavier : passe à la case suivante (reps → séries → kg → exercice suivant) */
+document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest("[data-qf]");if(!t||e.key!=="Enter")return;e.preventDefault();
+  const l=[...document.querySelectorAll("[data-qf]")],i=l.indexOf(t);if(l[i+1]){l[i+1].focus({preventScroll:false});l[i+1].select&&l[i+1].select()}else t.blur()});
+
+/* ===== STYLE PRO : textes en MAJUSCULES remis en casse normale sur Mac (titres, onglets, boutons) ===== */
+(function(){const mq=matchMedia("(min-width:701px)");
+  const SEL=".marque,.titreInv,.titreF,.onglet,.navB .lb,.btn,.qOnglets button,.sw button,.sec,.ajL,.plH,.fyTabs button,.hdTete h3,.carteH h4,.lienAjout,.qType,.qFait,.plTag,.icoCat.txt,.nomCat,.plChiffres span,.notif .t,.notif small";
+  const majuscules=t=>/[A-ZÀ-Ý]{2}/.test(t)&&t===t.toUpperCase();
+  const casse=t=>{const l=t.toLowerCase();const i=l.search(/\p{L}/u);return i<0?l:l.slice(0,i)+l[i].toUpperCase()+l.slice(i+1)};
+  function passe(racine){if(!mq.matches)return;(racine.querySelectorAll?racine:document).querySelectorAll(SEL).forEach(el=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,premier=true;
+    while(n=w.nextNode()){const t=n.nodeValue;if(!t.trim())continue;if(majuscules(t.trim())){let v=premier?casse(t):t.toLowerCase();v=v.replace(/\b(xp|hp|mp|btc|pdc|e4|e5|ca|rdv)\b/gi,m=>m.toUpperCase());if(v!==t)n.nodeValue=v}premier=false}})}
+  let att=0;new MutationObserver(()=>{if(!att){att=requestAnimationFrame(()=>{att=0;passe(document)})}}).observe(document.body,{childList:true,subtree:true,characterData:false});
+  passe(document);mq.addEventListener&&mq.addEventListener("change",()=>passe(document))})();
 </script>
 </body>
 </html>
