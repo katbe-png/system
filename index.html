@@ -1241,6 +1241,81 @@ body.eco #holo,body.eco #holoEdt,body.eco #holoEntr,body.eco #holoArg,body.eco #
   .topbar{background:rgba(0,0,0,.6)!important;backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){#sysWin .cadreSys{animation:none!important}}
+
+/* ===== STYLE PRO : hologrammes en widgets façon iOS (même place, mêmes fonctions) ===== */
+#holo,#holoEdt,#holoEntr,#holoArg{perspective:none!important;animation-duration:7s!important}
+#holo{--acc:#5e5ce6}#holoEdt{--acc:#0a84ff}#holoEntr{--acc:#30d158}#holoArg{--acc:#ffd60a}
+#holo .holoVitre,#holoEdt .holoVitre,#holoEntr .holoVitre,#holoArg .holoVitre{
+  transform:none!important;border:.5px solid rgba(255,255,255,.16)!important;border-radius:22%!important;clip-path:none!important;
+  background:linear-gradient(160deg,rgba(58,58,62,.78),rgba(28,28,30,.86))!important;
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.12)!important;transition:transform .25s cubic-bezier(.2,.9,.25,1),box-shadow .25s!important}
+#holo:hover .holoVitre,#holoEdt:hover .holoVitre,#holoEntr:hover .holoVitre,#holoArg:hover .holoVitre{transform:scale(1.05)!important;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent)!important}
+#holo:active .holoVitre,#holoEdt:active .holoVitre,#holoEntr:active .holoVitre,#holoArg:active .holoVitre{transform:scale(.96)!important}
+.holoVitre::before,.holoVitre::after{display:none!important}
+/* titre du widget : pastille de couleur + nom, comme un widget iOS */
+.holoVitre .hb{border:0!important;text-shadow:none!important;color:var(--acc)!important;font:600 9.5px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important;letter-spacing:0!important;top:9%!important;gap:4px}
+.holoVitre .hb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+/* libellé sous le widget, comme sous une icône d'app */
+#holo .holoLab,#holoEdt .holoLab,#holoEntr .holoLab,#holoArg .holoLab{font:500 11.5px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important;letter-spacing:0!important;color:#f5f5f7!important;text-shadow:0 1px 3px rgba(0,0,0,.6)!important;opacity:1!important;margin-top:7px!important}
+#holo .holoLab small,#holoEdt .holoLab small,#holoEntr .holoLab small,#holoArg .holoLab small{font:500 10px -apple-system,BlinkMacSystemFont,system-ui,sans-serif!important;letter-spacing:0!important;text-shadow:none!important;color:#98989d!important;animation:none!important}
+#holoEdt.enCours .holoLab small,#holoEntr.enCours .holoLab small{color:#ff9f0a!important}
+#holoArg .holoLab small{color:#30d158!important}#holoArg .holoLab small.neg{color:#ff453a!important}
+#holoEdt.enCours .holoVitre,#holoEntr.enCours .holoVitre{box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1.5px #ff9f0a!important}
+/* inventaire : cases arrondies */
+.holoVitre .hg{gap:4px!important}
+.holoVitre .hg i{border:0!important;border-radius:4px!important;background:rgba(118,118,128,.24)!important;box-shadow:none!important}
+.holoVitre .hg i.p{background:var(--acc)!important}
+/* emploi du temps : mini-agenda de la semaine */
+#holoEdt .he{gap:3px!important}
+#holoEdt .he i{border:0!important;border-radius:3px!important;background:rgba(118,118,128,.2)!important;box-shadow:none!important}
+#holoEdt .he i.auj{background:rgba(10,132,255,.18)!important;box-shadow:inset 0 0 0 1px rgba(10,132,255,.8)!important}
+#holoEdt .he b{border-radius:2px!important;background:#0a84ff!important;box-shadow:none!important}
+#holoEdt .he b.v{background:#ff9f0a!important}
+/* entraînement : liste avec coches rondes */
+#holoEntr .hx i:before{border:1.2px solid rgba(235,235,245,.45)!important;border-radius:50%!important;box-shadow:none!important;background:transparent!important}
+#holoEntr .hx i:after{border-radius:2px!important;height:3px!important;background:rgba(118,118,128,.35)!important;box-shadow:none!important}
+#holoEntr .hx i.ok:before{background:#30d158!important;border-color:#30d158!important}
+#holoEntr .hx i.ok:after{background:rgba(48,209,88,.55)!important}
+/* argent : icône dorée sans halo */
+#holoArg .haIco{filter:none!important}
+#holoArg .ha i{border:0!important;border-radius:3px!important;background:#ffd60a!important;box-shadow:none!important}
+#holo .holoLab small::first-letter,#holoEdt .holoLab small::first-letter,#holoEntr .holoLab small::first-letter,#holoArg .holoLab small::first-letter{text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){#holo,#holoEdt,#holoEntr,#holoArg{animation:none!important}}
+
+/* ===== HOLOGRAMMES : verre holographique façon visionOS ===== */
+#holo .holoVitre,#holoEdt .holoVitre{transform:rotateY(16deg) rotateZ(-2deg)!important}
+#holoEntr .holoVitre,#holoArg .holoVitre{transform:rotateY(-16deg) rotateZ(2deg)!important}
+#holo,#holoEdt,#holoEntr,#holoArg{perspective:600px!important}
+#holo .holoVitre,#holoEdt .holoVitre,#holoEntr .holoVitre,#holoArg .holoVitre{
+  background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 22%,rgba(255,255,255,.10)) 0%,rgba(20,24,34,.38) 45%,color-mix(in srgb,var(--acc) 14%,rgba(10,12,20,.45)) 100%)!important;
+  border:0!important;backdrop-filter:blur(14px) saturate(170%)!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important;
+  box-shadow:0 0 0 .5px rgba(255,255,255,.28),0 0 22px color-mix(in srgb,var(--acc) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 24px color-mix(in srgb,var(--acc) 22%,transparent),0 14px 30px rgba(0,0,0,.4)!important;overflow:hidden}
+/* liseré irisé */
+#holo .holoVitre::after,#holoEdt .holoVitre::after,#holoEntr .holoVitre::after,#holoArg .holoVitre::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from 210deg,color-mix(in srgb,var(--acc) 90%,white),rgba(255,255,255,.08) 25%,#9ecbff 45%,rgba(255,255,255,.06) 60%,color-mix(in srgb,var(--acc) 80%,white) 85%,color-mix(in srgb,var(--acc) 90%,white));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75}
+/* reflet qui traverse le verre + fines lignes de balayage */
+#holo .holoVitre::before,#holoEdt .holoVitre::before,#holoEntr .holoVitre::before,#holoArg .holoVitre::before{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.22) 47%,transparent 56%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)!important;
+  background-size:250% 100%,100% 100%!important;animation:holoReflet 6s ease-in-out infinite!important}
+@keyframes holoReflet{0%,55%{background-position:120% 0,0 0}85%,100%{background-position:-60% 0,0 0}}
+#holo:hover .holoVitre,#holoEdt:hover .holoVitre{transform:rotateY(8deg) scale(1.06)!important}
+#holoEntr:hover .holoVitre,#holoArg:hover .holoVitre{transform:rotateY(-8deg) scale(1.06)!important}
+#holo:hover .holoVitre,#holoEdt:hover .holoVitre,#holoEntr:hover .holoVitre,#holoArg:hover .holoVitre{box-shadow:0 0 0 .5px rgba(255,255,255,.4),0 0 34px color-mix(in srgb,var(--acc) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 30px color-mix(in srgb,var(--acc) 30%,transparent),0 16px 34px rgba(0,0,0,.45)!important}
+/* contenu lumineux (léger halo de la couleur) */
+.holoVitre .hb{text-shadow:0 0 8px color-mix(in srgb,var(--acc) 70%,transparent)!important}
+.holoVitre .hb::before{box-shadow:0 0 6px var(--acc)}
+.holoVitre .hg i{background:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)!important}
+.holoVitre .hg i.p{background:var(--acc)!important;box-shadow:0 0 8px color-mix(in srgb,var(--acc) 80%,transparent)!important}
+#holoEdt .he i{background:rgba(255,255,255,.07)!important}
+#holoEdt .he b{box-shadow:0 0 6px rgba(10,132,255,.8)!important}
+#holoEdt .he b.v{box-shadow:0 0 6px rgba(255,159,10,.8)!important}
+#holoEntr .hx i.ok:before{box-shadow:0 0 6px #30d158!important}
+#holoArg .haIco{filter:drop-shadow(0 0 4px rgba(255,214,10,.55))!important}
+#holoEdt.enCours .holoVitre,#holoEntr.enCours .holoVitre{box-shadow:0 0 0 1.5px #ff9f0a,0 0 26px rgba(255,159,10,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(255,159,10,.2),0 14px 30px rgba(0,0,0,.4)!important}
+body.eco .holoVitre::before,body.sysOn .holoVitre::before{animation:none!important}
+@media(prefers-reduced-motion:reduce){.holoVitre::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3939,7 +4014,7 @@ document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.close
 
 /* ===== STYLE PRO : textes en MAJUSCULES remis en casse normale sur Mac (titres, onglets, boutons) ===== */
 (function(){const mq=matchMedia("all");
-  const SEL=".marque,.titreInv,.titreF,.onglet,.navB .lb,.btn,.qOnglets button,.sw button,.sec,.ajL,.plH,.fyTabs button,.hdTete h3,.carteH h4,.lienAjout,.qType,.qFait,.plTag,.icoCat.txt,.nomCat,.plChiffres span,.notif .t,.notif small";
+  const SEL=".hb,.holoLab,.marque,.titreInv,.titreF,.onglet,.navB .lb,.btn,.qOnglets button,.sw button,.sec,.ajL,.plH,.fyTabs button,.hdTete h3,.carteH h4,.lienAjout,.qType,.qFait,.plTag,.icoCat.txt,.nomCat,.plChiffres span,.notif .t,.notif small";
   const majuscules=t=>/[A-ZÀ-Ý]{2}/.test(t)&&t===t.toUpperCase();
   const casse=t=>{const l=t.toLowerCase();const i=l.search(/\p{L}/u);return i<0?l:l.slice(0,i)+l[i].toUpperCase()+l.slice(i+1)};
   function passe(racine){if(!mq.matches)return;(racine.querySelectorAll?racine:document).querySelectorAll(SEL).forEach(el=>{
