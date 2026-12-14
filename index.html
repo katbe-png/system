@@ -1320,7 +1320,46 @@ body.eco .holoVitre::before,body.sysOn .holoVitre::before{animation:none!importa
 /* ===== SOCLE : plateau de verre (couleur du rang) ===== */
 #svgCorps .socle .sVerre{stroke-width:1.6px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px var(--socle,#7fd4ff))}
 #svgCorps .socle .sFin{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1px;vector-effect:non-scaling-stroke}
+#svgCorps .socle .sTic{fill:none;stroke:rgba(255,255,255,.35);stroke-width:3px;stroke-dasharray:1 46;vector-effect:non-scaling-stroke}
+#svgCorps .socle .sArc2{fill:none;stroke:#fff;stroke-opacity:.45;stroke-dasharray:50 1500;stroke-linecap:round;stroke-width:1.5px;vector-effect:non-scaling-stroke}
 #svgCorps .socle .sArc{fill:none;stroke:var(--socle,#7fd4ff);stroke-dasharray:120 900;stroke-linecap:round;opacity:.8;stroke-width:2px;vector-effect:non-scaling-stroke}
+
+/* ===== HOLOGRAMMES : animations légères ===== */
+#holo .holoVitre,#holoEdt .holoVitre{animation:holoBalG 6.5s ease-in-out infinite}
+#holoEntr .holoVitre,#holoArg .holoVitre{animation:holoBalD 7.2s ease-in-out infinite}
+#holoEdt .holoVitre{animation-delay:-2.4s}#holoArg .holoVitre{animation-delay:-3.1s}
+@keyframes holoBalG{0%,100%{rotate:y 0deg}50%{rotate:y 6deg}}
+@keyframes holoBalD{0%,100%{rotate:y 0deg}50%{rotate:y -6deg}}
+/* liseré qui respire */
+#holo .holoVitre::after,#holoEdt .holoVitre::after,#holoEntr .holoVitre::after,#holoArg .holoVitre::after{animation:holoRespire 4.5s ease-in-out infinite}
+@keyframes holoRespire{0%,100%{opacity:.55}50%{opacity:1}}
+/* inventaire : cases pleines qui scintillent tour à tour */
+.holoVitre .hg i.p{animation:holoCase 3.6s ease-in-out infinite}
+.holoVitre .hg i.p:nth-child(2){animation-delay:-1.2s}.holoVitre .hg i.p:nth-child(4){animation-delay:-2.4s}
+@keyframes holoCase{0%,100%{opacity:1}50%{opacity:.55}}
+/* semaine : la colonne du jour pulse doucement */
+#holoEdt .he i.auj{animation:holoJour 2.8s ease-in-out infinite}
+@keyframes holoJour{0%,100%{box-shadow:inset 0 0 0 1px rgba(10,132,255,.55)}50%{box-shadow:inset 0 0 0 1px rgba(10,132,255,1),0 0 8px rgba(10,132,255,.6)}}
+/* séance : lignes qui se « chargent » */
+#holoEntr .hx i:after{background:linear-gradient(90deg,rgba(118,118,128,.35) 0 40%,rgba(255,255,255,.55) 50%,rgba(118,118,128,.35) 60%)!important;background-size:250% 100%!important;animation:holoLigne 3.8s linear infinite}
+#holoEntr .hx i:nth-child(2):after{animation-delay:-.6s}#holoEntr .hx i:nth-child(3):after{animation-delay:-1.2s}#holoEntr .hx i:nth-child(4):after{animation-delay:-1.8s}#holoEntr .hx i:nth-child(5):after{animation-delay:-2.4s}#holoEntr .hx i:nth-child(6):after{animation-delay:-3s}
+#holoEntr .hx i.ok:after{background:rgba(48,209,88,.6)!important;animation:none}
+@keyframes holoLigne{from{background-position:100% 0}to{background-position:-150% 0}}
+/* finances : pièces qui flottent */
+#holoArg .haP{animation:haFlotte 4.2s ease-in-out infinite!important}
+/* pause quand une fenêtre est ouverte, en mode économie ou si l'animation est réduite */
+body.sysOn .holoVitre,body.sysOn .holoVitre::after,body.sysOn .hg i.p,body.sysOn .he i.auj,body.sysOn .hx i:after{animation-play-state:paused!important}
+body.calme .holoVitre,body.calme .holoVitre::after,body.calme .hg i.p,body.calme .he i.auj,body.calme .hx i:after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.holoVitre,.holoVitre::after,.hg i.p,.he i.auj,.hx i:after,#holoArg .haP{animation:none!important}}
+
+/* le plateau tourne en continu (même sur batterie), en pause seulement quand l'appli n'est pas visible ou qu'une fenêtre est ouverte */
+#svgCorps .socle .sTour{transform-box:fill-box;transform-origin:center;animation:socleTour 16s linear infinite}
+#svgCorps .socle .sT2{animation-duration:40s;animation-direction:reverse}
+#svgCorps .socle .sT3{animation-duration:10s}
+#svgCorps .socle .sT4{animation-duration:22s;animation-direction:reverse}
+@keyframes socleTour{to{transform:rotate(360deg)}}
+body.calme #svgCorps .socle .sTour,body.sysOn #svgCorps .socle .sTour{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#svgCorps .socle .sTour{animation:none}}
 </style>
 </head>
 <body>
@@ -1391,9 +1430,10 @@ body.eco .holoVitre::before,body.sysOn .holoVitre::before{animation:none!importa
       <radialGradient id="verreS"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".7" style="stop-color:var(--socle,#7fd4ff);stop-opacity:.07"/><stop offset="1" style="stop-color:var(--socle,#7fd4ff);stop-opacity:.02"/></radialGradient>
       <radialGradient id="lumS"><stop offset="0" style="stop-color:var(--socle,#7fd4ff);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--socle,#7fd4ff);stop-opacity:0"/></radialGradient></defs>
       <circle r="420" fill="url(#lumS)" opacity=".55"/>
-      <circle r="320" class="sVerre" fill="url(#verreS)" stroke="url(#irisS)"/>
-      <circle r="300" class="sFin"/>
-      <g><circle r="250" class="sArc"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/></g>
+      <g class="sTour sT1"><circle r="320" class="sVerre" fill="url(#verreS)" stroke="url(#irisS)"/></g>
+      <g class="sTour sT2"><circle r="300" class="sFin"/><circle r="300" class="sTic"/></g>
+      <g class="sTour sT3"><circle r="250" class="sArc"/></g>
+      <g class="sTour sT4"><circle r="275" class="sArc2"/></g>
     </g>
     <g id="auraP" class="auraP"></g>
 
