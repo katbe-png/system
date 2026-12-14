@@ -1098,7 +1098,7 @@ body.eco #holo,body.eco #holoEdt,body.eco #holoEntr,body.eco #holoArg,body.eco #
    Le personnage, les hologrammes et toutes les fonctions restent identiques :
    seuls les couleurs, la police et l'habillage des fenêtres changent.
    =================================================================== */
-@media(min-width:701px){
+@media all{
   :root,html{--bg:#000!important;--bg1:#1c1c1e!important;--bg2:#0b0b0c!important;--line:rgba(255,255,255,.12)!important;
     --glow:#0a84ff!important;--glowRGB:10,132,255!important;--clair:#f5f5f7!important;--panRGB:28,28,30!important;
     --txt:#f5f5f7!important;--dim:#98989d!important;--gold:#ffd60a!important;--green:#30d158!important;--red:#ff453a!important;
@@ -1214,6 +1214,33 @@ body.eco #holo,body.eco #holoEdt,body.eco #holoEntr,body.eco #holoArg,body.eco #
   .fleche{border-radius:50%!important;background:rgba(118,118,128,.24)!important;border:0!important;clip-path:none!important;box-shadow:none!important}
   .aide{color:var(--dim)!important;text-transform:none!important}
 }
+
+/* ===== STYLE PRO — ajustements iPhone (écrans de 700 px et moins) ===== */
+@media(max-width:700px){
+  /* barre d'onglets façon iOS : verre dépoli, icône + petit libellé, onglet actif en bleu */
+  #nav4{background:rgba(22,22,24,.78)!important;backdrop-filter:saturate(180%) blur(22px)!important;-webkit-backdrop-filter:saturate(180%) blur(22px)!important;
+    border-top:.5px solid rgba(255,255,255,.14)!important;box-shadow:none!important;gap:0!important}
+  #nav4 .navB{flex-direction:column!important;gap:3px!important;padding:7px 2px 5px!important;background:transparent!important;color:#8e8e93!important;font-size:10.5px!important;font-weight:500!important;letter-spacing:0!important}
+  #nav4 .navB .lb{font-size:10.5px!important;font-weight:500!important;letter-spacing:0!important}
+  #nav4 .navB .ic{transform:scale(1.12)}
+  #nav4 .navB.on{background:transparent!important;color:#0a84ff!important}
+  #nav4 .navB:hover{background:transparent!important}
+  #nav4 .pastille{width:7px!important;height:7px!important}
+  /* fenêtres : feuilles iOS qui montent du bas, avec poignée */
+  #sysWin{align-items:flex-end!important;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 0!important;background:rgba(0,0,0,.55)!important;backdrop-filter:none!important}
+  #sysWin .cadreSys{width:100%!important;max-height:100%!important;border-radius:14px 14px 0 0!important;border-bottom:0!important;position:relative;animation:proFeuille .32s cubic-bezier(.2,.9,.25,1)}
+  #sysWin .cadreSys::before{content:""!important;display:block!important;position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(235,235,245,.3);z-index:3}
+  @keyframes proFeuille{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  #sysWin .titreInv{font-size:17px!important;font-weight:600!important;padding-top:18px!important}
+  #sysWin .fermerInv{width:30px!important;height:30px!important}
+  #sysWin .sysCorps{padding:10px 16px calc(24px + env(safe-area-inset-bottom,0px))!important}
+  /* cartes et listes : coins iOS, séparateurs fins */
+  .qCarte,.ajCase,.tache,.exo{border-radius:12px!important}
+  .btn{min-height:44px}
+  /* en-tête : segment Corps / Esprit plus compact */
+  .topbar{background:rgba(0,0,0,.6)!important;backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){#sysWin .cadreSys{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3911,7 +3938,7 @@ document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.close
   const l=[...document.querySelectorAll("[data-qf]")],i=l.indexOf(t);if(l[i+1]){l[i+1].focus({preventScroll:false});l[i+1].select&&l[i+1].select()}else t.blur()});
 
 /* ===== STYLE PRO : textes en MAJUSCULES remis en casse normale sur Mac (titres, onglets, boutons) ===== */
-(function(){const mq=matchMedia("(min-width:701px)");
+(function(){const mq=matchMedia("all");
   const SEL=".marque,.titreInv,.titreF,.onglet,.navB .lb,.btn,.qOnglets button,.sw button,.sec,.ajL,.plH,.fyTabs button,.hdTete h3,.carteH h4,.lienAjout,.qType,.qFait,.plTag,.icoCat.txt,.nomCat,.plChiffres span,.notif .t,.notif small";
   const majuscules=t=>/[A-ZÀ-Ý]{2}/.test(t)&&t===t.toUpperCase();
   const casse=t=>{const l=t.toLowerCase();const i=l.search(/\p{L}/u);return i<0?l:l.slice(0,i)+l[i].toUpperCase()+l.slice(i+1)};
