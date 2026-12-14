@@ -1360,6 +1360,13 @@ body.calme .holoVitre,body.calme .holoVitre::after,body.calme .hg i.p,body.calme
 @keyframes socleTour{to{transform:rotate(360deg)}}
 body.calme #svgCorps .socle .sTour,body.sysOn #svgCorps .socle .sTour{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#svgCorps .socle .sTour{animation:none}}
+
+/* interrupteurs façon iOS pour les types de notifications */
+#blocNotifs input[data-nt]{appearance:none;-webkit-appearance:none;width:44px!important;height:26px!important;min-height:0!important;border-radius:13px!important;background:rgba(120,120,128,.36)!important;border:0!important;position:relative;flex:none;cursor:pointer;transition:background .2s;padding:0!important;margin:0}
+#blocNotifs input[data-nt]::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
+#blocNotifs input[data-nt]:checked{background:#30d158!important}
+#blocNotifs input[data-nt]:checked::after{transform:translateX(18px)}
+#blocNotifs .ntType span{font-size:14px;color:var(--txt)}
 </style>
 </head>
 <body>
@@ -1925,7 +1932,7 @@ function vueReglages(){
   const bloc=c=>c==="corps"?Object.entries(GRP).map(([g,G])=>`<div class="sep">${G.nom.toUpperCase()}</div>`+Object.entries(STATS).filter(([,s])=>s.grp===g).map(inp).join("")).join("")+`<div class="sep">CONDITION</div>`+["vit","agi"].map(k=>inp([k,STATS[k]])).join(""):
     Object.entries(STATS).filter(([,s])=>s.cote===c).map(([k,s])=>`<div><label>${s.ab} — ${s.nom}</label><input type="number" min="0" max="99" step="1" data-base="${k}" value="${etat.base[k]}"></div>`).join("");
   return `<div class="fen"><button class="btn retour" data-panneau="status">‹ STATUS</button><div class="titreF">SYSTÈME</div>
-    ${blocCompte()}${blocSante()}
+    ${blocCompte()}${blocNotifs()}${blocSante()}
     <p class="petit">Évaluation : règle tes statistiques de départ honnêtement sur 100. 100 représente la perfection humaine : inatteignable. Un adulte moyen est autour de 30.</p>
     <div class="evals">${bloc("corps")}<div class="sep">ESPRIT</div>${bloc("esprit")}</div>
     <label>SAUVEGARDE</label>
@@ -1989,7 +1996,7 @@ function rendre(){
     $("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...etat,invImg:IMG})],{type:"application/json"}));a.download=`systeme-${new Date().toISOString().slice(0,10)}.json`;a.click()};
     $("imp").onclick=()=>$("fic").click();
     $("fic").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const s=JSON.parse(t);if(!Array.isArray(s.journal))throw 0;const ims=s.invImg||{};delete s.invImg;for(const k in ims)imgSet(k,ims[k]);etat=Object.assign(etatInitial(),s);if(!etat.inv)etat.inv=invInitial();etat.base=Object.assign(etatInitial().base,s.base);sauver();rendre();notif("[ SYSTÈME ]","Sauvegarde chargée")}catch(_){alert("Fichier invalide")}})};
-    lierCompte();lierSante();
+    lierCompte();lierNotifs();lierSante();
     $("raz").onclick=()=>{if(confirm("Rendre tous les points attribués ?")){etat.alloc={};sauver();rendre()}};
   }
 }
@@ -4072,6 +4079,69 @@ document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.close
 
 /* ===== SOCLE : couleur du rang ===== */
 (function(){const m=()=>{try{const r=joueur().rang;const sc=document.getElementById("svgCorps");if(sc&&typeof COUL_RANG!=="undefined")sc.style.setProperty("--socle",COUL_RANG[r]||"#7fd4ff")}catch(e){}};setTimeout(m,500);setInterval(m,15000)})();
+
+/* ================= NOTIFICATIONS PUSH (iPhone) =================
+   L'appareil s'abonne une fois (bouton dans SYSTÈME) ; un programme en ligne (Supabase) envoie ensuite les rappels :
+   quête dispo 7h30, 15 min avant chaque créneau, rappel 21h si quête non faite, rapport du dimanche 20h,
+   et les événements envoyés par l'appli (niveau, rang, titre). */
+const PUSH_CLE="BOKi7faU793LnijV-MRbsjWyE5DhfBsqM-LRYblFpbK-6ArTz7FJYnVYHbaJdHFld89hzU44xaxX2Eaw3ug97G4";
+const NOTIF_TYPES=[["quete","Quête du jour disponible (7h30)"],["edt","15 min avant chaque créneau"],["rappel","Rappel à 21h si la quête n'est pas faite"],["rapport","Rapport de la semaine (dimanche 20h)"],["evenements","Niveau, rang et titres obtenus"]];
+const pushEtat={support:"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window,abonne:false,occupe:false,msg:""};
+const pushMac=/Electron/.test(navigator.userAgent);
+const pushIOSNavigateur=/iPhone|iPad/.test(navigator.userAgent)&&!(window.navigator.standalone||matchMedia("(display-mode: standalone)").matches);
+function b64uVersOctets(s){const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function pushVerifier(){if(!pushEtat.support||pushMac)return;try{const r=await navigator.serviceWorker.ready;const s=await r.pushManager.getSubscription();pushEtat.abonne=!!s&&Notification.permission==="granted";if(s&&pushEtat.abonne&&SYNC.sess)pushEnregistrer(s).catch(()=>{})}catch(e){}majBlocNotifs()}
+async function pushEnregistrer(s){const j=s.toJSON();
+  await sbRest("POST","push_abonnements?on_conflict=endpoint",{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,appareil:(/iPhone/.test(navigator.userAgent)?"iPhone":/iPad/.test(navigator.userAgent)?"iPad":/Mac/.test(navigator.userAgent)?"Mac":"Autre"),actif:true,vu_le:new Date().toISOString()},{Prefer:"resolution=merge-duplicates,return=minimal"})}
+async function pushActiver(){if(pushEtat.occupe)return;pushEtat.occupe=true;pushEtat.msg="";majBlocNotifs();
+  try{
+    if(!SYNC.sess)throw new Error("Connecte-toi d'abord à ton compte (juste au-dessus) pour recevoir les notifications.");
+    const p=await Notification.requestPermission();
+    if(p!=="granted")throw new Error("Notifications refusées. Pour les autoriser : Réglages iPhone › Notifications › Système.");
+    const r=await navigator.serviceWorker.ready;
+    let s=await r.pushManager.getSubscription();
+    if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uVersOctets(PUSH_CLE)});
+    await pushEnregistrer(s);pushEtat.abonne=true;pushEtat.msg="Notifications activées sur cet appareil.";
+    if(!etat.notifs)etat.notifs={};sauver();sfx&&sfx("or");
+  }catch(e){pushEtat.msg=e.message||"Impossible d'activer les notifications."}
+  pushEtat.occupe=false;majBlocNotifs()}
+async function pushDesactiver(){try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();
+  if(s){const ep=s.endpoint;await s.unsubscribe();await sbRest("DELETE","push_abonnements?endpoint=eq."+encodeURIComponent(ep)).catch(()=>{})}}catch(e){}
+  pushEtat.abonne=false;pushEtat.msg="Notifications désactivées sur cet appareil.";majBlocNotifs()}
+function pushEnvoyer(titre,corps,vue){if(!SYNC.sess)return;if(etat.notifs&&(etat.notifs.off||etat.notifs.evenements===false))return;
+  sbRest("POST","push_file",{titre:String(titre).slice(0,120),corps:String(corps||"").slice(0,300),vue:vue||null},{Prefer:"return=minimal"}).catch(()=>{})}
+function blocNotifs(){
+  const N=etat.notifs||{};
+  let corps;
+  if(pushMac)corps=`<p class="petit">Les notifications push sont prévues pour l'iPhone. Active-les depuis l'appli Système sur ton téléphone.</p>`;
+  else if(pushIOSNavigateur)corps=`<p class="petit">Pour recevoir les notifications, ouvre le Système depuis son icône sur l'écran d'accueil (Safari › Partager › Sur l'écran d'accueil), puis reviens ici.</p>`;
+  else if(!pushEtat.support)corps=`<p class="petit">Cet appareil ne prend pas en charge les notifications. Sur iPhone, il faut iOS 16.4 ou plus récent.</p>`;
+  else corps=`<p class="petit" id="ntStat" style="color:var(--txt)">${pushEtat.abonne?"Activées sur cet appareil.":"Pas encore activées sur cet appareil."}</p>
+    <div class="outils" style="margin-top:10px">${pushEtat.abonne?`<button class="btn" id="ntTest">Envoyer un test</button><button class="btn" id="ntOff">Désactiver</button>`:`<button class="btn valider" id="ntOn"${pushEtat.occupe?" disabled":""}>${pushEtat.occupe?"Activation…":"Activer les notifications"}</button>`}</div>
+    ${pushEtat.msg?`<p class="petit" style="margin-top:8px">${esc(pushEtat.msg)}</p>`:""}`;
+  const types=NOTIF_TYPES.map(([k,l])=>`<label class="ntType" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;text-transform:none;letter-spacing:0"><span>${l}</span><input type="checkbox" data-nt="${k}" ${N[k]!==false?"checked":""} style="width:auto;min-height:0"></label>`).join("");
+  return `<label>NOTIFICATIONS</label><div class="carte" id="blocNotifs">${corps}${pushMac?"":`<div style="margin-top:10px">${types}</div>`}</div>`}
+function majBlocNotifs(){const b=$("blocNotifs");if(!b)return;const t=document.createElement("div");t.innerHTML=blocNotifs();b.replaceWith(t.querySelector("#blocNotifs"));lierNotifs()}
+function lierNotifs(){
+  if($("ntOn"))$("ntOn").onclick=pushActiver;
+  if($("ntOff"))$("ntOff").onclick=pushDesactiver;
+  if($("ntTest"))$("ntTest").onclick=()=>{sbRest("POST","push_file",{titre:"[SYSTÈME] Test",corps:"Les notifications du Système fonctionnent.",vue:null},{Prefer:"return=minimal"})
+    .then(()=>{pushEtat.msg="Test envoyé : il arrive dans moins d'une minute (verrouille ton téléphone pour le voir).";majBlocNotifs()}).catch(e=>{pushEtat.msg="Échec de l'envoi du test.";majBlocNotifs()})};
+  document.querySelectorAll("[data-nt]").forEach(c=>c.onchange=()=>{if(!etat.notifs)etat.notifs={};etat.notifs[c.dataset.nt]=c.checked;sauver()});
+}
+setTimeout(pushVerifier,2500);
+/* événements de jeu → notification sur les autres appareils (l'appareil au premier plan ne l'affiche pas) */
+{const _lu=levelUp;levelUp=function(niv,rang){_lu.apply(this,arguments);
+  const r0=(n=>n>=80?"S":n>=50?"A":n>=30?"B":n>=15?"C":n>=5?"D":"E")(niv-1);
+  if(r0!==rang)pushEnvoyer(`[SYSTÈME] Nouveau rang : ${rang}`,`Tu passes rang ${rang} au niveau ${niv}.`,"prog");
+  else pushEnvoyer(`[SYSTÈME] Niveau ${niv}`,`Tu as atteint le niveau ${niv} · rang ${rang}.`,"prog")}}
+{const _vt=verifTitres;verifTitres=function(){const avant=(etat.titres||[]).length;_vt.apply(this,arguments);const l=etat.titres||[];
+  for(const n of l.slice(avant))pushEnvoyer("[SYSTÈME] Titre obtenu",`« ${n} »`,"prog")}}
+/* ouverture depuis une notification : aller directement à la bonne fenêtre */
+function ouvrirDepuisNotif(v){const ok=["quete","edt","prog","entr","argent","quetes","donjons"];if(!ok.includes(v))return;
+  const go=()=>{try{ouvrirSys(v)}catch(e){}};document.getElementById("boot")?setTimeout(go,3500):go()}
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.vue)ouvrirDepuisNotif(e.data.vue)});
+{const v=new URLSearchParams(location.search).get("vue");if(v){history.replaceState(null,"",location.pathname);setTimeout(()=>ouvrirDepuisNotif(v),4200)}}
 </script>
 </body>
 </html>
