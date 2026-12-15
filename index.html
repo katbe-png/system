@@ -1367,6 +1367,32 @@ body.calme #svgCorps .socle .sTour,body.sysOn #svgCorps .socle .sTour{animation-
 #blocNotifs input[data-nt]:checked{background:#30d158!important}
 #blocNotifs input[data-nt]:checked::after{transform:translateX(18px)}
 #blocNotifs .ntType span{font-size:14px;color:var(--txt)}
+
+/* ===== AJOUTS : Pomodoro, records, voiture, quêtes cachées ===== */
+.pomoPts{display:flex;gap:8px;justify-content:center;margin:10px 0 6px}
+.pomoPts i{width:34px;height:6px;border-radius:3px;background:rgba(120,120,128,.3)}
+.pomoPts i.on{background:#0a84ff;box-shadow:0 0 8px rgba(10,132,255,.7)}
+.pomoPts i.ok{background:#30d158}
+.recLive{margin:6px 0 2px;font-size:13px;font-weight:600;color:#ffd60a}
+.recLive.egal{color:#64d2ff}.recLive.info{color:var(--dim);font-weight:500}
+.recBloc{margin-top:14px;border:.5px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(44,44,46,.55)}
+.recBloc summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.recBloc summary::after{content:"›";transition:transform .2s;font-size:18px;color:var(--dim)}
+.recBloc[open] summary::after{transform:rotate(90deg)}
+.recLi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:.5px solid var(--line)}
+.recLi:first-of-type{margin-top:8px}
+.recLi b{display:block;font-size:14px}.recLi small{color:var(--dim);font-size:12px}
+.recLi span{font-weight:600;color:#ffd60a;font-size:14px;text-align:right;white-space:nowrap}
+.vtNom{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:17px}
+.vtNom small{color:var(--dim);font-size:13px}
+.vtForm{display:flex;flex-wrap:wrap;gap:8px}
+.vtForm>*{flex:1 1 140px;min-width:0}
+.vtForm .btn{flex:0 0 auto}
+.cacheeNon{opacity:.75;border-style:dashed!important}
+.cacheeNon .plTag{color:var(--dim)!important}
+.cacheeNon i{color:var(--dim)}
+.cacheeOk .plTag{color:#ffd60a!important}
+.cacheeOk .plTag,.cacheeNon .plTag{display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -4142,6 +4168,147 @@ function ouvrirDepuisNotif(v){const ok=["quete","edt","prog","entr","argent","qu
   const go=()=>{try{ouvrirSys(v)}catch(e){}};document.getElementById("boot")?setTimeout(go,3500):go()}
 if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.vue)ouvrirDepuisNotif(e.data.vue)});
 {const v=new URLSearchParams(location.search).get("vue");if(v){history.replaceState(null,"",location.pathname);setTimeout(()=>ouvrirDepuisNotif(v),4200)}}
+
+/* =====================================================================
+   AJOUTS DÉC. 2026 : Pomodoro de révision, records personnels, budget voiture, quêtes cachées
+   ===================================================================== */
+NOTIF_TYPES.push(["revision","Fin des sessions de révision"]);
+function pushProgrammer(titre,corps,vue,quand,tag){if(!SYNC.sess)return Promise.resolve();if(etat.notifs&&(etat.notifs.off||etat.notifs.revision===false))return Promise.resolve();
+  return sbRest("POST","push_file",{titre:String(titre).slice(0,120),corps:String(corps||"").slice(0,300),vue:vue||null,envoyer_a:new Date(quand).toISOString(),tag:tag||null},{Prefer:"return=minimal"}).catch(()=>{})}
+function pushAnnuler(tag){if(!SYNC.sess)return Promise.resolve();return sbRest("DELETE","push_file?tag=eq."+encodeURIComponent(tag)+"&envoye_le=is.null").catch(()=>{})}
+
+/* ---------- 1) RÉVISION : mode Pomodoro (4 × 25 min, pauses de 5 min) + notification de fin même téléphone verrouillé ---------- */
+const POMO={focus:25,pause:5,cycles:4,bonus:20};
+{const _vr=vueRev;vueRev=function(...a){let h=_vr.apply(this,a);const e=revEnCours();
+  h=h.replace('</select><button class="btn plBig" data-plrevgo','<option value="pomo">Pomodoro · 4 × 25 min, pauses de 5 min (+'+(xpRev(POMO.focus)*POMO.cycles+POMO.bonus)+' XP)</option></select><button class="btn plBig" data-plrevgo');
+  if(e&&e.pomo){const p=e.pomo,pts=Array.from({length:p.n},(_,k)=>`<i class="${k<p.i-1||(k===p.i-1&&p.pause)?"ok":k===p.i-1?"on":""}"></i>`).join("");
+    h=h.replace(/<p>Reste concentré[^<]*<\/p>/,`<div class="pomoPts">${pts}</div><p>${p.pause?`Pause · cycle ${p.i}/${p.n} terminé. Lève-toi, bois de l'eau.`:`Cycle ${p.i}/${p.n} · concentration, téléphone retourné.`} +${xpRev(POMO.focus)} XP par cycle, +${POMO.bonus} XP si tu vas au bout.</p>`)
+     .replace(/DONJON EN COURS · /,p.pause?"PAUSE · ":"POMODORO · ")}
+  return h}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-plrevgo]");if(!b||!$("plRD")||$("plRD").value!=="pomo")return;
+  e.stopImmediatePropagation();e.preventDefault();
+  revSet({mat:$("plRM").value,min:POMO.focus,debut:Date.now(),pomo:{n:POMO.cycles,i:1,pause:false}});sfx("plonge");
+  notif("[ POMODORO ]",`${POMO.cycles} × ${POMO.focus} min · ${$("plRM").value}`);majPastProg();rendreSys()},true);
+{const _vR=verifRev;verifRev=function(){const e=revEnCours();if(!e||!e.pomo)return _vR.apply(this,arguments);
+  let x=e,ch=false;
+  while(x&&Date.now()>=x.debut+x.min*6e4){const fin=x.debut+x.min*6e4,p=x.pomo;ch=true;
+    if(!p.pause){ajouterRev(x.mat,x.min,auj(new Date(x.debut)));
+      if(p.i>=p.n){const j0=joueur();xpPlus("int",POMO.bonus,`Pomodoro complet : ${x.mat}`,fin+1);const P=PL();P.pomos=[...(P.pomos||[]),auj(new Date(fin))].slice(-200);sauver();
+        setTimeout(()=>notif("[ POMODORO ACCOMPLI ]",`${p.n} cycles · +${POMO.bonus} XP bonus`,true),1400);apresGain(j0);x=null}
+      else x={...x,min:POMO.pause,debut:fin,pomo:{...p,pause:true}}}
+    else x={...x,min:POMO.focus,debut:fin,pomo:{...p,pause:false,i:p.i+1}}}
+  if(ch){revSet(x);if(x&&x.pomo.pause)notif("[ POMODORO ]",`Cycle ${x.pomo.i}/${x.pomo.n} terminé · ${POMO.pause} min de pause`,true);
+    else if(x)notif("[ POMODORO ]",`Cycle ${x.pomo.i}/${x.pomo.n} · c'est reparti`);
+    if(sysVue==="donjons"||sysVue==="quete")rendreSys()}}}
+/* notifications programmées : dès que le donjon change (début, pause, abandon), on reprogramme la notification de fin */
+let _revVu=null;
+function revSuivre(){const e=revEnCours(),k=e?e.debut+"|"+e.min+"|"+(e.pomo?e.pomo.i+(e.pomo.pause?"p":""):""):"";if(k===_revVu)return;_revVu=k;
+  pushAnnuler("rev").then(()=>{if(!e)return;const fin=e.debut+e.min*6e4;if(fin<=Date.now()+30e3)return;
+    let t,c;if(!e.pomo){t="[SYSTÈME] Donjon de révision terminé";c=`${fmtMin(e.min)} sur ${e.mat} · +${xpRev(e.min)} XP Intelligence. Reviens valider.`}
+    else if(e.pomo.pause){t="[SYSTÈME] Fin de la pause";c=`Cycle ${e.pomo.i+1}/${e.pomo.n} · reprends ${e.mat}.`}
+    else if(e.pomo.i>=e.pomo.n){t="[SYSTÈME] Pomodoro accompli";c=`${e.pomo.n} cycles sur ${e.mat} · +${xpRev(POMO.focus)*e.pomo.n+POMO.bonus} XP Intelligence.`}
+    else{t="[SYSTÈME] Pause !";c=`Cycle ${e.pomo.i}/${e.pomo.n} terminé · ${POMO.pause} min de pause.`}
+    pushProgrammer(t,c,"donjons",fin,"rev")})}
+setInterval(()=>{try{revSuivre()}catch(e){}},2000);setTimeout(()=>{_revVu=(()=>{const e=revEnCours();return e?e.debut+"|"+e.min+"|"+(e.pomo?e.pomo.i+(e.pomo.pause?"p":""):""):""})()},100);
+
+/* ---------- 2) RECORDS PERSONNELS : repérés pendant la saisie + tableau des records ---------- */
+{const _cp=champsPerf;champsPerf=function(e,L){const h=_cp.apply(this,arguments);
+  try{const x=etat.fullbody&&etat.fullbody.exos.find(y=>y.id===e.id),rec=x&&x.rec;if(estCardio(e.nom))return h;
+    const r=progression(e,rec);
+    if(r.type==="record")return h+`<div class="recLive">🏆 Nouveau record${r.txt?" · "+esc(r.txt):""}</div>`;
+    if(r.type==="egal")return h+`<div class="recLive egal">Record égalé</div>`;
+    if(rec&&rec.txt&&r.type==="incomplet")return h+`<div class="recLive info">Record actuel : ${esc(rec.txt)}</div>`}catch(_){}
+  return h}}
+function vueRecords(){const P=etat.fullbody;if(!P)return"";const L=P.exos.filter(x=>x.rec&&x.rec.txt&&!estCardio(x.name));
+  if(!L.length)return`<details class="recBloc"><summary>MES RECORDS</summary><p class="petit">Termine une séance pour enregistrer tes premiers records.</p></details>`;
+  const nb=nom=>etat.journal.filter(j=>typeof j.note==="string"&&j.note.startsWith("Record battu · "+nom+" (")).map(j=>auj(new Date(j.t)));
+  const lignes=L.map(x=>{const d=[...new Set(nb(x.name))];return{x,n:d.length,der:x.rec.date||""}}).sort((a,b)=>(b.der||"").localeCompare(a.der||""));
+  return `<details class="recBloc" ${sessionStorage.getItem("recOuvert")?"open":""}><summary>MES RECORDS · ${L.length}</summary>${lignes.map(({x,n,der})=>`<div class="recLi"><div><b>${esc(x.name)}</b><small>${n?`${n} record${n>1?"s":""} battu${n>1?"s":""} · `:""}${der?"le "+new Date(der+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}):""}</small></div><span>${esc(x.rec.txt)}${x.rec.pdc?" · PDC":""}</span></div>`).join("")}</details>`}
+{const _ve=vueEntrainement;vueEntrainement=function(...a){const h=_ve.apply(this,a);return qEdit?h:h+vueRecords()}}
+document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("recBloc")){try{e.target.open?sessionStorage.setItem("recOuvert","1"):sessionStorage.removeItem("recOuvert")}catch(_){}}},true);
+{const _ts=terminerSeance;terminerSeance=function(s){const r=_ts.apply(this,arguments);try{if(s&&s.fini&&s.records)pushEnvoyer("[SYSTÈME] Record battu",`${s.records} record${s.records>1?"s":""} battu${s.records>1?"s":""} · ${s.titre}`,"entr")}catch(_){}return r}}
+
+/* ---------- 3) BUDGET VOITURE (onglet Voiture dans Argent) ---------- */
+const VT_TYPES=[["Essence","Plein d'essence","⛽"],["Entretien","Entretien / réparation","🔧"],["Assurance","Assurance","🛡️"],["Péage / parking","Péage / parking","🅿️"],["Autre","Autre (lavage, accessoires…)","🚗"]];
+const vtDonnees=()=>{agMv();const A=etat.argent;if(!A.voiture||typeof A.voiture!=="object")A.voiture={nom:"Seat Leon",releves:[]};if(!Array.isArray(A.voiture.releves))A.voiture.releves=[];return A.voiture};
+const vtGenre=m=>m.cat==="Essence"?"Essence":(VT_TYPES.find(([k])=>k===m.lib)||[])[0]||(m.cat==="Voiture"?"Autre":null);
+const vtDep=()=>agMv().filter(m=>m.type==="out"&&(m.cat==="Essence"||m.cat==="Voiture"));
+function vtKmAu(fin){const R=vtDonnees().releves.filter(r=>r.d<=fin).sort((a,b)=>a.d<b.d?-1:1);return R.length?R[R.length-1].km:null}
+function vueVoiture(){const V=vtDonnees(),mois=agSel||moisCle(),D=vtDep(),dm=D.filter(m=>(m.d||"").slice(0,7)===mois),tot=dm.reduce((a,m)=>a+m.m,0);
+  const parG={};for(const m of dm){const g=vtGenre(m)||"Autre";parG[g]=(parG[g]||0)+m.m}
+  const finM=mois+"-31",finP=moisDecale(mois,-1)+"-31",k1=vtKmAu(finM),k0=vtKmAu(finP),kmM=k1!=null&&k0!=null?k1-k0:null;
+  const R=V.releves.slice().sort((a,b)=>a.d<b.d?-1:1),kmTot=R.length>1?R[R.length-1].km-R[0].km:0;
+  const depPer=R.length>1?D.filter(m=>m.d>R[0].d&&m.d<=R[R.length-1].d).reduce((a,m)=>a+m.m,0):0;
+  const ckm=kmTot>50?depPer/kmTot:null;
+  const six=[];for(let k=5;k>=0;k--){const c=moisDecale(mois,-k);six.push([c,D.filter(m=>(m.d||"").slice(0,7)===c).reduce((a,m)=>a+m.m,0)])}
+  const mx=Math.max(1,...six.map(x=>x[1])),moy=six.reduce((a,x)=>a+x[1],0)/6;
+  return `<div class="fyCard vtHaut"><div class="vtNom">🚗 <b>${esc(V.nom)}</b>${R.length?`<small>${R[R.length-1].km.toLocaleString("fr-FR")} km au compteur</small>`:""}</div>
+    <div class="plChiffres"><div><b>${eur(Math.round(tot*100)/100)}</b><span>Ce mois-ci</span></div><div><b>${ckm!=null?(Math.round(ckm*100)/100).toLocaleString("fr-FR")+" €":"—"}</b><span>Coût au km</span></div><div><b>${kmM!=null?kmM.toLocaleString("fr-FR")+" km":"—"}</b><span>Roulés ce mois</span></div></div></div>
+  <div class="fyCard"><h3>Ajouter une dépense voiture</h3><div class="agForm vtForm"><select id="vtT">${VT_TYPES.map(([k,l,i])=>`<option value="${k}">${i} ${l}</option>`).join("")}</select><input id="vtM" type="text" inputmode="decimal" placeholder="Montant €"><input id="vtD" type="date" value="${mois===moisCle()?auj():mois+"-01"}"><button class="btn valider" data-vtadd="1">Ajouter</button></div>
+    <h3 style="margin-top:14px">Relevé du compteur</h3><div class="agForm vtForm"><input id="vtK" type="text" inputmode="numeric" placeholder="Kilométrage (ex : 184 250)"><input id="vtKD" type="date" value="${auj()}"><button class="btn" data-vtkm="1">Enregistrer</button></div>
+    <p class="petit">Note ton compteur à chaque plein (ou au moins une fois par mois) : le Système calcule les km roulés et le coût réel au kilomètre.</p></div>
+  <div class="fyCard"><h3>Répartition · ${nomMoisC(mois)}</h3>${Object.keys(parG).length?Object.entries(parG).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<div class="plXp"><span>${(VT_TYPES.find(x=>x[0]===g)||[,,"🚗"])[2]} ${esc(g)}</span><i><em style="width:${v/tot*100}%"></em></i><b>${eur(Math.round(v*100)/100)}</b></div>`).join(""):`<p class="plVide">Aucune dépense voiture ce mois-ci.</p>`}</div>
+  <div class="fyCard"><h3>6 derniers mois · moyenne ${eur(Math.round(moy))}/mois</h3>${six.map(([c,v])=>`<div class="plXp"><span>${nomMoisC(c,true)}</span><i><em style="width:${v/mx*100}%"></em></i><b>${eur(Math.round(v))}</b></div>`).join("")}</div>
+  <div class="fyCard"><h3>Dernières dépenses et relevés</h3><div class="agListe">${[...dm.map(m=>({t:m.t,h:`<div class="agTx"><span class="ic">${(VT_TYPES.find(x=>x[0]===vtGenre(m))||[,,"🚗"])[2]}</span><div><b>${esc(m.lib||vtGenre(m)||"Voiture")}</b><small>${new Date(m.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></div><div class="v"><b class="n">− ${eur(m.m)}</b></div><button class="del" data-agdel="${m.id}" title="Supprimer">✕</button></div>`})),
+     ...R.filter(r=>r.d.slice(0,7)===mois).map(r=>({t:r.t,h:`<div class="agTx"><span class="ic">📍</span><div><b>Relevé compteur</b><small>${new Date(r.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</small></div><div class="v"><b>${r.km.toLocaleString("fr-FR")} km</b></div><button class="del" data-vtdelk="${r.id}" title="Supprimer">✕</button></div>`}))].sort((a,b)=>b.t-a.t).map(x=>x.h).join("")||`<p class="plVide">Rien ce mois-ci.</p>`}</div></div>`}
+{const _va=vueArgent;vueArgent=function(...a){
+  if(agOng!=="auto"){const h=_va.apply(this,a);return h.replace('data-agong="cpt">Comptes</button>','data-agong="cpt">Comptes</button><button class="" data-agong="auto">Voiture</button>')}
+  agOng="dash";let h=_va.apply(this,a);agOng="auto";const i=h.indexOf("</select></div>");const tabs=h.slice(0,i+15).replace(/class="on" data-agong="dash"/,'class="" data-agong="dash"').replace('data-agong="cpt">Comptes</button>','data-agong="cpt">Comptes</button><button class="on" data-agong="auto">Voiture</button>');
+  return tabs+vueVoiture()}}
+document.addEventListener("click",e=>{if(sysVue!=="argent")return;let t;
+  if(t=e.target.closest("[data-vtadd]")){const m=parseFloat(String($("vtM").value).replace(/\s/g,"").replace(",","."));if(!(m>0)){notif("[ SYSTÈME ]","Indique un montant.");return}
+    const g=$("vtT").value,d=$("vtD").value||auj(),mv={id:Math.random().toString(36).slice(2,9),t:Date.now(),d,type:"out",m:Math.round(m*100)/100,lib:g==="Essence"?"Plein d'essence":g,cat:g==="Essence"?"Essence":"Voiture"};
+    agMv().push(mv);sauver();sfx("valide");notif("[ VOITURE ]",`${g} · ${eur(mv.m)} noté`);majHoloArg();rendreSys();return}
+  if(t=e.target.closest("[data-vtkm]")){const k=parseInt(String($("vtK").value).replace(/\D/g,""),10);if(!(k>0&&k<2e6)){notif("[ SYSTÈME ]","Indique le kilométrage du compteur.");return}
+    const V=vtDonnees(),d=$("vtKD").value||auj(),av=V.releves.filter(r=>r.d<=d).sort((a,b)=>a.d<b.d?-1:1).pop();
+    if(av&&k<av.km){notif("[ SYSTÈME ]",`Le compteur affichait déjà ${av.km.toLocaleString("fr-FR")} km le ${new Date(av.d+"T12:00:00").toLocaleDateString("fr-FR")}.`);return}
+    V.releves.push({id:"k"+Math.random().toString(36).slice(2,8),d,km:k,t:Date.now()});V.maj=Date.now();sauver();sfx("valide");notif("[ VOITURE ]",`Relevé : ${k.toLocaleString("fr-FR")} km`);rendreSys();return}
+  if(t=e.target.closest("[data-vtdelk]")){const V=vtDonnees();V.releves=V.releves.filter(r=>r.id!==t.dataset.vtdelk);V.maj=Date.now();sauver();sfx("clic");rendreSys();return}});
+
+/* ---------- 4) QUÊTES CACHÉES : objectifs secrets révélés seulement quand tu les accomplis ---------- */
+const jDe=t=>auj(new Date(t)),hDe=t=>new Date(t).getHours();
+const CACHEES=[
+ {id:"aube",nom:"L'Aube du Chasseur",ind:"Le Système récompense ceux qui se lèvent avant le soleil.",cond:"Accomplir la quête du jour avant 8 h",stat:"dis",xp:200,
+  f:()=>etat.journal.some(j=>j.note==="Bonus de quête quotidienne"&&hDe(j.t)<8)},
+ {id:"triade",nom:"La Triade",ind:"Corps, esprit et volonté… le même jour.",cond:"Le même jour : une séance, une révision et un jour sans fumer",stat:"men",xp:250,
+  f:()=>{const P=PL();return seancesFinies().some(s=>P.rev.some(r=>r.d===s.date)&&P.tabac.includes(s.date))}},
+ {id:"biblio",nom:"Rat de bibliothèque",ind:"Un donjon de révision très, très long.",cond:"3 h de révisions dans la même journée",stat:"int",xp:250,
+  f:()=>{const t={};for(const r of PL().rev)t[r.d]=(t[r.d]||0)+r.min;return Object.values(t).some(v=>v>=180)}},
+ {id:"colosse",nom:"Le Colosse",ind:"Repousser plusieurs limites en une seule fois.",cond:"Battre 3 records dans la même séance",stat:"vit",xp:300,
+  f:()=>seancesFinies().some(s=>(s.records||0)>=3)},
+ {id:"semaine",nom:"Semaine parfaite",ind:"Sept jours, sept victoires, du lundi au dimanche.",cond:"Réussir la quête du jour 7 jours de suite, du lundi au dimanche",stat:"dis",xp:400,
+  f:()=>{const H=new Set(etat.qjHist||[]);return [...H].some(d=>new Date(d+"T12:00:00").getDay()===1&&Array.from({length:7},(_,k)=>ajJours(d,k)).every(x=>H.has(x)))}},
+ {id:"nuit",nom:"Veilleur de nuit",ind:"Quand tout le monde dort, le chasseur étudie.",cond:"Terminer une révision après 22 h",stat:"int",xp:150,
+  f:()=>PL().rev.some(r=>hDe(r.t)>=22)},
+ {id:"vendeur",nom:"Machine à vendre",ind:"Une journée où tout le monde repart avec quelque chose.",cond:"Noter 5 ventes dans la même journée",stat:"cha",xp:300,
+  f:()=>{const t={};for(const v of PL().ventes)t[v.d]=(t[v.d]||0)+1;return Object.values(t).some(n=>n>=5)}},
+ {id:"fourmi",nom:"La Fourmi",ind:"Le trésor se construit pièce par pièce.",cond:"Mettre 100 € ou plus de côté dans le même mois",stat:"fin",xp:250,
+  f:()=>{const t={};for(const m of agMv())if(m.type==="ep")t[(m.d||"").slice(0,7)]=(t[(m.d||"").slice(0,7)]||0)+m.m;return Object.values(t).some(v=>v>=100)}},
+ {id:"retour",nom:"Le Retour du Chasseur",ind:"Tomber n'est rien. Ce qui compte, c'est revenir.",cond:"Reprendre l'entraînement après 7 jours ou plus sans séance",stat:"men",xp:200,
+  f:()=>{const d=[...new Set(seancesFinies().map(s=>s.date))].sort();return d.some((x,i)=>i>0&&joursEntre(d[i-1],x)>=7)}},
+ {id:"temps",nom:"Maître du temps",ind:"Quatre fois, le chasseur a dompté le sablier.",cond:"Terminer un Pomodoro complet (4 cycles)",stat:"int",xp:200,
+  f:()=>(PL().pomos||[]).length>0},
+ {id:"fer",nom:"Volonté de fer",ind:"Un mois entier sans céder une seule fois.",cond:"30 jours d'affilée sans fumer",stat:"dis",xp:500,
+  f:()=>SERIES[1].f().n>=30},
+ {id:"infatigable",nom:"Infatigable",ind:"Le corps du chasseur ne connaît pas le repos.",cond:"4 séances terminées dans la même semaine",stat:"vit",xp:300,
+  f:()=>{const t={};for(const s of seancesFinies()){const k=lundiDe(s.date);t[k]=(t[k]||0)+1}return Object.values(t).some(n=>n>=4)}}];
+function verifCachees(){const P=PL();if(!P.cachees||typeof P.cachees!=="object")P.cachees={};let n=0;const j0=joueur();
+  for(const q of CACHEES){if(P.cachees[q.id])continue;let ok=false;try{ok=!!q.f()}catch(_){}
+    if(!ok)continue;const t=Date.now()+n;P.cachees[q.id]=auj();crediter(q.stat,q.xp,`Quête cachée : ${q.nom}`,"S",t);
+    setTimeout(()=>{sfx&&sfx("or");notif("[ QUÊTE CACHÉE ACCOMPLIE ]",`« ${q.nom} » · +${q.xp} XP ${STATS[q.stat].nom}`,true);rendre();if(sysVue==="quetes")rendreSys()},1500+n*4200);
+    pushEnvoyer("[SYSTÈME] Quête cachée accomplie",`« ${q.nom} » · ${q.cond} · +${q.xp} XP`,"quetes");n++}
+  if(n){sauver();setTimeout(()=>apresGain(j0),1500+(n-1)*4200+600)}
+  return n}
+function vueCachees(){const P=PL(),C=P.cachees||{},n=CACHEES.filter(q=>C[q.id]).length;
+  return `<p class="plIntro">Le Système cache des quêtes secrètes. Personne ne te dit comment les déclencher : seul un indice existe. Elles se révèlent d'elles-mêmes le jour où tu les accomplis.</p>
+  <div class="plChiffres"><div><b>${n} / ${CACHEES.length}</b><span>Découvertes</span></div><div><b>${CACHEES.filter(q=>C[q.id]).reduce((a,q)=>a+q.xp,0)} XP</b><span>Gagnés</span></div></div>
+  ${CACHEES.map(q=>C[q.id]?`<div class="qCarte cacheeOk"><span class="plTag">[ DÉCOUVERTE ]</span><b>${esc(q.nom)}</b><p>${esc(q.cond)} · <b>+${q.xp} XP ${STATS[q.stat].nom}</b> · ${new Date(C[q.id]+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</p></div>`
+     :`<div class="qCarte cacheeNon"><span class="plTag">[ ??? ]</span><b>Quête cachée</b><p><i>${esc(q.ind)}</i></p></div>`).join("")}`}
+{const _vqs2=vueQuetes;vueQuetes=function(...a){const C=PL().cachees||{},n=CACHEES.filter(q=>C[q.id]).length,lab=`CACHÉES · ${n}/${CACHEES.length}`;
+  if(qOnglet!=="cachees"){const h=_vqs2.apply(this,a);const i=h.indexOf("</div>");return h.slice(0,i)+`<button class="" data-qonglet="cachees">${lab}</button>`+h.slice(i)}
+  qOnglet="quetes";let h=_vqs2.apply(this,a);qOnglet="cachees";const i=h.indexOf("</div>");
+  return h.slice(0,i).replace(/class="on" data-qonglet/,'class="" data-qonglet')+`<button class="on" data-qonglet="cachees">${lab}</button></div>`+vueCachees()}}
+setTimeout(()=>{try{verifCachees()}catch(e){}},6000);setInterval(()=>{try{verifCachees()}catch(e){}},20000);
 </script>
 </body>
 </html>
