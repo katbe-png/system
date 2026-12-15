@@ -4292,12 +4292,17 @@ const CACHEES=[
   f:()=>SERIES[1].f().n>=30},
  {id:"infatigable",nom:"Infatigable",ind:"Le corps du chasseur ne connaît pas le repos.",cond:"4 séances terminées dans la même semaine",stat:"vit",xp:300,
   f:()=>{const t={};for(const s of seancesFinies()){const k=lundiDe(s.date);t[k]=(t[k]||0)+1}return Object.values(t).some(n=>n>=4)}}];
-function verifCachees(){const P=PL();if(!P.cachees||typeof P.cachees!=="object")P.cachees={};let n=0;const j0=joueur();
-  for(const q of CACHEES){if(P.cachees[q.id])continue;let ok=false;try{ok=!!q.f()}catch(_){}
-    if(!ok)continue;const t=Date.now()+n;P.cachees[q.id]=auj();crediter(q.stat,q.xp,`Quête cachée : ${q.nom}`,"S",t);
+function verifCachees(){const P=PL();if(!P.cachees||typeof P.cachees!=="object")P.cachees={};let n=0,ch=false;const j0=joueur();
+  /* le journal (fusionné entre Mac et iPhone) fait foi : une quête cachée n'est créditée qu'une seule fois, et les doublons sont retirés */
+  const vus={};for(const j of etat.journal.slice().sort((x,y)=>x.t-y.t)){if(typeof j.note!=="string"||!j.note.startsWith("Quête cachée : "))continue;
+    if(vus[j.note]){retirerXP(j.t);ch=true}else vus[j.note]=j.t}
+  for(const q of CACHEES){const tj=vus["Quête cachée : "+q.nom];if(tj){if(!P.cachees[q.id]){P.cachees[q.id]=auj(new Date(tj));ch=true}continue}
+    if(P.cachees[q.id])continue;let ok=false;try{ok=!!q.f()}catch(_){}
+    if(!ok)continue;const t=Date.now()+n;P.cachees[q.id]=auj();crediter(q.stat,q.xp,`Quête cachée : ${q.nom}`,"S",t);vus["Quête cachée : "+q.nom]=t;
     setTimeout(()=>{sfx&&sfx("or");notif("[ QUÊTE CACHÉE ACCOMPLIE ]",`« ${q.nom} » · +${q.xp} XP ${STATS[q.stat].nom}`,true);rendre();if(sysVue==="quetes")rendreSys()},1500+n*4200);
     pushEnvoyer("[SYSTÈME] Quête cachée accomplie",`« ${q.nom} » · ${q.cond} · +${q.xp} XP`,"quetes");n++}
-  if(n){sauver();setTimeout(()=>apresGain(j0),1500+(n-1)*4200+600)}
+  if(n){setTimeout(()=>apresGain(j0),1500+(n-1)*4200+600)}
+  if(n||ch){sauver();if(ch&&!n){invalider&&invalider();rendre()}}
   return n}
 function vueCachees(){const P=PL(),C=P.cachees||{},n=CACHEES.filter(q=>C[q.id]).length;
   return `<p class="plIntro">Le Système cache des quêtes secrètes. Personne ne te dit comment les déclencher : seul un indice existe. Elles se révèlent d'elles-mêmes le jour où tu les accomplis.</p>
