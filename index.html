@@ -1393,6 +1393,23 @@ body.calme #svgCorps .socle .sTour,body.sysOn #svgCorps .socle .sTour{animation-
 .cacheeNon i{color:var(--dim)}
 .cacheeOk .plTag{color:#ffd60a!important}
 .cacheeOk .plTag,.cacheeNon .plTag{display:block;margin-bottom:4px}
+
+/* ===== Routine soin ===== */
+.rtBloc{margin:14px 0 10px;padding:12px 14px;border-radius:14px;background:rgba(44,44,46,.6);border:.5px solid rgba(255,255,255,.12)}
+.rtBloc.ok{border-color:rgba(48,209,88,.55)}
+.rtTete{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rtTete span{font-weight:600;font-size:15px;color:var(--txt)}
+.rtTete b{font-size:13px;color:var(--dim);font-weight:500}
+.rtMod{margin-left:auto;background:none;border:0;color:#0a84ff;font:inherit;font-size:14px;cursor:pointer;padding:4px 2px}
+.rtLi{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:.5px solid rgba(255,255,255,.08);cursor:pointer;min-height:44px}
+.rtLi:first-of-type{border-top:0}
+.rtLi .cb{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(235,235,245,.45);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;color:#fff}
+.rtLi.fait .cb{background:#30d158;border-color:#30d158}
+.rtLi.fait .tx{color:var(--dim);text-decoration:line-through}
+.rtLi .tx{flex:1;font-size:15px}
+.rtDel{background:none;border:0;color:#ff453a;font-size:15px;cursor:pointer;padding:6px}
+.rtAjout{display:flex;gap:8px;margin-top:8px}.rtAjout input{flex:1;min-width:0}
+.rtInfo{margin:6px 0 0;font-size:12px;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -4314,6 +4331,32 @@ function vueCachees(){const P=PL(),C=P.cachees||{},n=CACHEES.filter(q=>C[q.id]).
   qOnglet="quetes";let h=_vqs2.apply(this,a);qOnglet="cachees";const i=h.indexOf("</div>");
   return h.slice(0,i).replace(/class="on" data-qonglet/,'class="" data-qonglet')+`<button class="on" data-qonglet="cachees">${lab}</button></div>`+vueCachees()}}
 setTimeout(()=>{try{verifCachees()}catch(e){}},6000);setInterval(()=>{try{verifCachees()}catch(e){}},20000);
+
+/* ================= ROUTINE SOIN (dans la quête du jour) =================
+   Petit encadré à cocher chaque jour (skincare, brossage de dents…), remis à zéro à minuit.
+   Ne compte pas dans la quête du jour (pas de pénalité) : +5 XP Aura par soin, +10 XP Discipline si tout est fait. */
+const RT_DEF=[["sm","🧴 Skincare · matin"],["dm","🪥 Brossage des dents · matin"],["cr","💊 Créatine","vit"],["br","💊 Brûleur InShape Nutrition","vit"],["ss","🧴 Skincare · soir"],["ds","🪥 Brossage des dents · soir"]];
+let rtEdit=false;
+function rtDonnees(){if(!etat.routine||typeof etat.routine!=="object")etat.routine={items:RT_DEF.map(([id,txt,stat])=>stat?{id,txt,stat}:{id,txt}),fait:{}};
+  const R=etat.routine;if(!Array.isArray(R.items))R.items=[];if(!R.fait||typeof R.fait!=="object")R.fait={};
+  const lim=ajJours(auj(),-14);for(const d of Object.keys(R.fait))if(d<lim)delete R.fait[d];return R}
+function vueRoutine(){const R=rtDonnees(),a=auj(),F=R.fait[a]||[],nb=R.items.filter(x=>F.includes(x.id)).length,tout=R.items.length&&nb===R.items.length;
+  return `<div class="rtBloc ${tout?"ok":""}"><div class="rtTete"><span>Routine soin</span><b>${nb}/${R.items.length}</b><button class="rtMod" data-rtedit="1">${rtEdit?"Terminé":"Modifier"}</button></div>
+  ${R.items.map(x=>`<div class="rtLi ${F.includes(x.id)?"fait":""}" ${rtEdit?"":`data-rt="${x.id}"`}><span class="cb">${F.includes(x.id)?"✓":""}</span><span class="tx">${esc(x.txt)}</span>${rtEdit?`<button class="rtDel" data-rtdel="${x.id}" title="Retirer">✕</button>`:""}</div>`).join("")||`<p class="petit">Aucun soin dans ta routine.</p>`}
+  ${rtEdit?`<div class="rtAjout"><input id="rtNouv" maxlength="40" placeholder="Ajouter un soin (ex : 🧴 Crème solaire)"><button class="btn" data-rtadd="1">Ajouter</button></div>`:`<p class="rtInfo">+5 XP par élément (Aura pour les soins, Vitalité pour les compléments) · +10 XP Discipline si toute la routine est faite. Hors quête du jour : aucune pénalité.</p>`}</div>`}
+{const _vq=vueQuete;vueQuete=function(...a){const h=_vq.apply(this,a);const i=h.indexOf('<p class="recomp">');return i<0?h+vueRoutine():h.slice(0,i)+vueRoutine()+h.slice(i)}}
+document.addEventListener("click",e=>{if(sysVue!=="quete")return;let t;
+  if(t=e.target.closest("[data-rtedit]")){rtEdit=!rtEdit;sfx("clic");rendreSys();return}
+  if(t=e.target.closest("[data-rtdel]")){const R=rtDonnees();R.items=R.items.filter(x=>x.id!==t.dataset.rtdel);R.maj=Date.now();sauver();sfx("clic");rendreSys();return}
+  if(t=e.target.closest("[data-rtadd]")){const v=($("rtNouv").value||"").trim();if(!v)return;const R=rtDonnees();R.items.push(Object.assign({id:"r"+Math.random().toString(36).slice(2,8),txt:v},/cr[ée]atine|prot[ée]ine|vitamine|om[ée]ga|compl[ée]ment|br[ûu]leur|g[ée]lule|pilule/i.test(v)?{stat:"vit"}:{}));R.maj=Date.now();sauver();sfx("valide");rendreSys();setTimeout(()=>{const x=$("rtNouv");if(x)x.focus()},50);return}
+  if(t=e.target.closest("[data-rt]")){const R=rtDonnees(),a=auj(),id=t.dataset.rt,F=R.fait[a]=R.fait[a]||[],it=R.items.find(x=>x.id===id);if(!it)return;
+    const j0=joueur(),cle=`Routine soin : ${it.txt} (${a})`;
+    if(F.includes(id)){R.fait[a]=F.filter(x=>x!==id);const j=etat.journal.find(x=>x.note===cle);if(j)retirerXP(j.t);
+      const b=etat.journal.find(x=>x.note===`Routine soin complète (${a})`);if(b)retirerXP(b.t);sfx("clic")}
+    else{F.push(id);crediter(it.stat||"aur",5,cle,"E");sfx("valide");
+      if(R.items.every(x=>R.fait[a].includes(x.id))&&!etat.journal.some(x=>x.note===`Routine soin complète (${a})`)){crediter("dis",10,`Routine soin complète (${a})`,"E");sfx("or");notif("[ ROUTINE SOIN ]","Routine complète · +10 XP Discipline",true)}}
+    R.maj=Date.now();sauver();apresGain(j0);rendreSys();return}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="rtNouv"){e.preventDefault();const b=document.querySelector("[data-rtadd]");if(b)b.click()}});
 </script>
 </body>
 </html>
