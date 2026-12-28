@@ -1515,6 +1515,55 @@ body.calme #svgCorps .socle .sTour,body.sysOn #svgCorps .socle .sTour{animation-
 .lvTeteM{display:none;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(120,90,50,.25)}
 .lvTeteM .lvSysL{font-size:13px;color:#6b5236;margin-top:8px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.lvFeuille,.lvCouvOuv{animation:none!important;display:none}#livre.on{animation:none}}
+.a2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;font-family:Inter,system-ui,sans-serif;color:#f2f1f7}
+.a2Col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media(max-width:900px){.a2{grid-template-columns:1fr}}
+.a2Pat .fyBig{font-size:38px;margin:8px 0 2px}
+.a2Var{font:500 13px Inter,system-ui,sans-serif;color:#8d8c9e}
+.a2Var b.p{color:#62d96b;font-weight:600}.a2Var b.n{color:#f09a9a;font-weight:600}
+.a2Spark{height:86px;margin:14px -4px 6px}.a2Spark svg{width:100%;height:100%;display:block}
+.a2Maj{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font:400 12.5px Inter,system-ui,sans-serif;color:#8d8c9e}
+.a2Maj.vieux{color:#f0c27a}
+.a2Maj button{border:0;border-radius:999px;padding:8px 14px;background:#25243a;color:#fff;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.a2Maj.vieux button{background:#8b7ff0}
+.a2Obj{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.06)}
+.a2Obj:first-of-type{border-top:0}
+.a2Obj .agRing{display:block}
+.a2ObjR{position:relative;width:64px;height:64px}
+.a2ObjR span{position:absolute;inset:0;display:grid;place-items:center;font:600 13px Inter,system-ui,sans-serif;color:#fff}
+.a2ObjN b{display:block;font:500 15.5px Inter,system-ui,sans-serif;color:#fff}
+.a2ObjN small{display:block;font:400 12.5px Inter,system-ui,sans-serif;color:#8d8c9e;margin-top:3px}
+.a2ObjN small.ok{color:#62d96b}
+.a2ObjV{text-align:right}
+.a2ObjV b{display:block;font:600 16px Inter,system-ui,sans-serif;color:#fff}
+.a2ObjV small{font:400 12px Inter,system-ui,sans-serif;color:#8d8c9e}
+.a2Del{border:0;background:none;color:#6f6e80;font-size:13px;cursor:pointer;padding:4px 0 0;margin-top:2px}
+.a2Del:hover,.a2Del.arme{color:#f09a9a}
+.a2Vide{padding:6px 0 2px;color:#8d8c9e;font:400 13.5px/1.5 Inter,system-ui,sans-serif}
+.a2Sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.a2Sugg button{border:1px dashed rgba(144,133,233,.45);background:none;color:#c9c3ff;border-radius:999px;padding:8px 13px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+.a2Sugg button:hover{background:rgba(144,133,233,.12)}
+.a2Form{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:12px;padding:14px;border-radius:16px;background:#1f1e29}
+.a2Form label{display:flex;flex-direction:column;gap:5px;font:400 12px Inter,system-ui,sans-serif;color:#a9a8b8}
+.a2Form input,.a2Form select,.a2Cpt input{background:#121218;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 11px;color:#fff;font:500 14px Inter,system-ui,sans-serif;min-width:0;width:100%;box-sizing:border-box;color-scheme:dark}
+.a2Form input:focus,.a2Form select:focus,.a2Cpt input:focus{outline:2px solid #8b7ff0;outline-offset:0;border-color:transparent}
+.a2Form .act{grid-column:1/-1;display:flex;gap:8px}
+.a2Cpt{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid rgba(255,255,255,.06);cursor:pointer}
+.a2Cpt:first-of-type{border-top:0}
+.a2Cpt i{width:10px;height:10px;border-radius:50%;flex:none}
+.a2Cpt .n{flex:1;min-width:0}
+.a2Cpt .n b{display:block;font:500 14.5px Inter,system-ui,sans-serif;color:#fff}
+.a2Cpt .n small{font:400 12px Inter,system-ui,sans-serif;color:#8d8c9e}
+.a2Cpt .v{text-align:right;font:600 15px Inter,system-ui,sans-serif;color:#fff}
+.a2Cpt .v small{display:block;font:500 11.5px Inter,system-ui,sans-serif;margin-top:2px}
+.a2Cpt .v small.p{color:#62d96b}.a2Cpt .v small.n{color:#f09a9a}
+.a2Cpt:hover .n b{color:#c9c3ff}
+.a2Cpt.edit{cursor:default;flex-wrap:wrap}
+.a2Ed{display:flex;gap:8px;width:100%;align-items:flex-end}
+.a2Ed label{flex:1;display:flex;flex-direction:column;gap:4px;font:400 11.5px Inter,system-ui,sans-serif;color:#a9a8b8}
+.a2Ed .fyBtn{flex:none;padding:10px 16px}
+.a2Tot{display:flex;justify-content:space-between;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font:500 13px Inter,system-ui,sans-serif;color:#a9a8b8}
+.a2Tot b{color:#fff}
 </style>
 </head>
 <body>
@@ -3231,7 +3280,7 @@ function fusion(loc,dist){
     for(const x of [...(al.mouv||[]),...(ad.mouv||[])])if(!sup.has(x.id))mv.set(x.id,x);
     const rec=k=>{const x=al[k],y=ad[k];return !x?y:!y?x:((x._maj||0)>=(y._maj||0)?x:y)};
     const lv=new Map();for(const l of [...(al.livrets||[]),...(ad.livrets||[])]){const p=lv.get(l.id);if(!p||(l._maj||0)>(p._maj||0))lv.set(l.id,l)}
-    r.argent=JSON.parse(JSON.stringify({mouv:[...mv.values()].sort((x,y)=>x.t-y.t),suppr:[...sup].slice(-500),la:rec("la"),btc:rec("btc"),cc:rec("cc"),...(lv.size?{livrets:[...lv.values()]}:{}),importNov26:al.importNov26||ad.importNov26,importBTC1:al.importBTC1||ad.importBTC1,
+    r.argent=JSON.parse(JSON.stringify({mouv:[...mv.values()].sort((x,y)=>x.t-y.t),suppr:[...sup].slice(-500),la:rec("la"),btc:rec("btc"),cc:rec("cc"),...(lv.size?{livrets:[...lv.values()]}:{}),importNov26:al.importNov26||ad.importNov26,importBTC1:al.importBTC1||ad.importBTC1,objs:rec("objs"),pHist:rec("pHist"),
       budget:((al.budMaj||0)>=(ad.budMaj||0)?al:ad).budget,budMaj:Math.max(al.budMaj||0,ad.budMaj||0)}))}
   return{...r,journal:[...m.values()].sort((x,y)=>y.t-x.t).slice(0,3000),_suppr:[...suppr].slice(-500),_maj:Math.max(a,b)};
 }
@@ -4545,6 +4594,99 @@ document.addEventListener("keydown",e=>{const L=$("livre"),ouvert=L&&L.classList
 {let x0=null,y0=0;document.addEventListener("touchstart",e=>{if(!e.target.closest("#livre .lvLivre"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  document.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)lvTourner(dx<0?1:-1)},{passive:true})}
 {const _ov=ouvrirDepuisNotif;ouvrirDepuisNotif=function(v){if(v==="carnet"||v==="livre"){try{lvOuvrir()}catch(e){}return}return _ov.apply(this,arguments)}}
+/* ===== Soldes relevés le 28/12/2026 à 2 h 44 (captures Crédit Mutuel + Bitstack) ===== */
+(function(){try{const c=agCC();let n=0;
+  if(!c.dec28){c.solde=280.95;c.dec28=1;c._maj=Date.now();n++}
+  for(const [id,v] of [["bleu",0.83],["jeune",115.74]]){const l=agLivrets().find(x=>x.id===id);if(l&&!l.dec28){l.solde=v;l.hist=[...(l.hist||[]),{t:Date.now(),solde:v}].slice(-60);l.dec28=1;l._maj=Date.now();n++}}
+  if(n){sauver();invalider&&invalider()}}catch(e){}
+  /* Bitstack : 631,99 € de valeur pour 740 € investis → quantité recalculée au cours du moment */
+  const btc=()=>{try{const B=agBTC();if(B.dec28)return true;if(!_btcCours||!_btcCours.eur)return false;
+    B.qte=Math.round(631.99/_btcCours.eur*1e8)/1e8;B.investi=740;B.dec28=1;B._maj=Date.now();sauver();invalider&&invalider();if(sysVue==="argent")rendreSys();return true}catch(e){return true}};
+  if(!btc()){try{chargerBTC(true)}catch(e){}const k=setInterval(()=>{if(btc())clearInterval(k)},3000);setTimeout(()=>clearInterval(k),120000)}})();
+/* ===== Argent v2 : tableau de bord + objectifs (plus besoin de noter les mouvements) ===== */
+let ag2Edit=null,ag2Form=false,ag2Arme=null,ag2Br={nom:"",cible:"",src:"ep",ech:""};
+const AG2_SRC={tot:"Patrimoine total",ep:"Épargne (livrets)",cc:"Compte courant",bleu:"Livret Bleu",jeune:"Livret Jeune",btc:"Bitcoin"};
+const ag2Objs=()=>{const A=etat.argent||(agMv(),etat.argent);if(!A.objs||!Array.isArray(A.objs.l))A.objs={l:[],_maj:0};return A.objs};
+const ag2PH=()=>{const A=etat.argent||(agMv(),etat.argent);if(!A.pHist||!Array.isArray(A.pHist.l))A.pHist={l:[],_maj:0};return A.pHist};
+const ag2Val=src=>{const lv=id=>{const l=agLivrets().find(x=>x.id===id);return l?+l.solde||0:0};
+  return src==="tot"?patrimoine():src==="ep"?totLivrets():src==="cc"?+agCC().solde||0:src==="btc"?valBTC():lv(src)};
+/* une photo du patrimoine par jour, à chaque mise à jour d'un solde */
+function ag2Photo(){if(!_btcCours&&agBTC().qte)return;const H=ag2PH(),j=auj(),v=Math.round(patrimoine()*100)/100,d=H.l[H.l.length-1];
+  if(d&&d.d===j){if(d.v===v)return;d.v=v}else H.l.push({d:j,v});H.l=H.l.slice(-120);H._maj=Date.now()}
+function ag2Verif(){let n=0;const j0=joueur();
+  for(const o of ag2Objs().l){if(o.atteint)continue;if(ag2Val(o.src)>=o.cible){o.atteint=auj();ag2Objs()._maj=Date.now();n++;
+    const note="Objectif atteint : "+o.nom;if(!etat.journal.some(x=>x.note===note)){crediter("fin",40,note);notif("[ OBJECTIF ATTEINT ]",`${o.nom} · +40 XP Finances`);try{sfx("niveau")}catch(e){}}}}
+  if(n){sauver();try{apresGain(j0)}catch(e){};invalider&&invalider()}}
+function ag2Spark(){const L=ag2PH().l;if(L.length<2)return"";const W=600,H=86,v=L.map(x=>x.v),mn=Math.min(...v),mx=Math.max(...v),
+  P=v.map((x,i)=>[W*i/(v.length-1),8+(H-18)*(1-(x-mn)/((mx-mn)||1))]),d=lisse(P);
+  return `<div class="a2Spark"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="a2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b7ff0" stop-opacity=".35"/><stop offset="1" stop-color="#8b7ff0" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H} Z" fill="url(#a2g)"/><path d="${d}" fill="none" stroke="#a79cff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>`}
+function ag2Mois(ech){if(!ech)return null;const[y,m]=ech.split("-").map(Number),n=new Date();return Math.max(1,(y-n.getFullYear())*12+(m-1-n.getMonth()))}
+function vueArgent2(){
+  chargerBTC();ag2Photo();ag2Verif();
+  const P=patrimoine(),H=ag2PH().l,prec=H.length>1?H[H.length-2]:null,dv=prec?P-prec.v:null;
+  const majs=[agCC()._maj||0,...agLivrets().map(l=>l._maj||0),agBTC()._maj||0],derMaj=Math.max(...majs),jours=derMaj?Math.floor((Date.now()-derMaj)/864e5):99;
+  const pat=`<div class="fyCard a2Pat"><h3>Mon patrimoine</h3><div class="fyBig">${eur(Math.round(P*100)/100)}</div>
+    <div class="a2Var">${dv!=null&&Math.abs(dv)>=.01?`<b class="${dv<0?"n":"p"}">${dv<0?"−":"+"}${eur(Math.abs(Math.round(dv*100)/100))}</b> depuis le ${new Date(prec.d).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}`:"Compte courant, livrets et bitcoin réunis"}</div>
+    ${ag2Spark()}
+    <div class="a2Maj ${jours>=7?"vieux":""}"><span>${derMaj?(jours===0?"Soldes à jour aujourd'hui":jours===1?"Soldes mis à jour hier":`Soldes mis à jour il y a ${jours} jours`):"Renseigne tes soldes"}</span><button data-a2edit="cc">${jours>=7?"Mettre à jour":"Modifier un solde"}</button></div></div>`;
+  const O=ag2Objs().l,cols=["#8b7ff0","#1e9fa8","#e0b04a","#d55181","#62d96b"];
+  const objs=O.map((o,k)=>{const v=ag2Val(o.src),r=Math.max(0,Math.min(1,v/o.cible)),reste=Math.max(0,o.cible-v),mo=ag2Mois(o.ech),c=cols[k%cols.length];
+    const sous=o.atteint||r>=1?`<small class="ok">Atteint${o.atteint?" le "+new Date(o.atteint).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}):""} ✓</small>`
+      :`<small>${AG2_SRC[o.src]} · encore ${eur(Math.ceil(reste))}${mo?` · ≈ ${eur(Math.ceil(reste/mo))} / mois d'ici ${new Date(o.ech+"-01").toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}`:""}</small>`;
+    return `<div class="a2Obj"><div class="a2ObjR">${anneau(r,64,c)}</div><div class="a2ObjN"><b>${esc(o.nom)}</b>${sous}</div>
+      <div class="a2ObjV"><b>${eur(Math.round(v))}</b><small>sur ${eur(o.cible)}</small><br><button class="a2Del ${ag2Arme===o.id?"arme":""}" data-a2del="${o.id}">${ag2Arme===o.id?"Confirmer la suppression":"Supprimer"}</button></div></div>`}).join("");
+  const sugg=[["Remplir le Livret Jeune",1600,"jeune"],["Épargne de précaution",1000,"ep"],["Atteindre 2 000 € de patrimoine",2000,"tot"]].filter(s=>!O.some(o=>o.nom===s[0]));
+  const form=ag2Form?`<div class="a2Form"><label>Nom de l'objectif<input id="a2N" maxlength="40" placeholder="ex : Permis moto" value="${esc(ag2Br.nom)}"></label>
+      <label>Montant visé (€)<input id="a2C" type="text" inputmode="decimal" placeholder="1 000" value="${esc(ag2Br.cible)}"></label>
+      <label>Suivi sur<select id="a2S">${Object.entries(AG2_SRC).map(([k,n])=>`<option value="${k}" ${k===ag2Br.src?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label>Pour quand ? (facultatif)<input id="a2E" type="month" value="${esc(ag2Br.ech)}"></label>
+      <div class="act"><button class="fyBtn" data-a2form="0">Annuler</button><button class="fyBtn on" data-a2add="1">Créer l'objectif</button></div></div>`:"";
+  const obj=`<div class="fyCard a2Objs"><div class="fyHd"><div><h3>Mes objectifs</h3><p class="fySub">Ils avancent tout seuls quand tu mets tes soldes à jour</p></div>${ag2Form?"":`<button class="fyPlus" data-a2form="1" title="Nouvel objectif">+</button>`}</div>
+    ${objs||(ag2Form?"":`<div class="a2Vide">Pas encore d'objectif. Choisis-en un pour commencer, ou crée le tien avec +.</div>`)}
+    ${form}${!ag2Form&&sugg.length?`<div class="a2Sugg">${sugg.map(s=>`<button data-a2sug="${s[1]}|${s[2]}|${esc(s[0])}">+ ${esc(s[0])} · ${eur(s[1])}</button>`).join("")}</div>`:""}</div>`;
+  const B=agBTC(),vb=valBTC(),pv=_btcCours&&B.investi?vb-B.investi:null;
+  const lignes=[["cc","Compte courant","C/C Eurocompte Jeune",+agCC().solde||0,"#8b7ff0",agCC()._maj],
+    ...agLivrets().map(l=>[l.id,l.nom,`${String(l.taux).replace(".",",")} % · plafond ${eur(l.plafond)}`,+l.solde||0,l.id==="jeune"?"#1e9fa8":"#9085e9",l._maj]),
+    ["btc","Bitcoin",B.qte?String(B.qte).replace(".",",")+" BTC":"Bitstack",vb,"#e0b04a",B._maj]];
+  const cpt=lignes.map(([id,n,s,v,c,m])=>{
+    if(ag2Edit===id)return `<div class="a2Cpt edit"><i style="background:${c}"></i><div class="n"><b>${esc(n)}</b><small>Nouveau solde</small></div>
+      <div class="a2Ed">${id==="btc"?`<label>Valeur actuelle (€)<input id="a2V" type="text" inputmode="decimal" value="${String(Math.round(v*100)/100).replace(".",",")}"></label><label>Total investi (€)<input id="a2I" type="text" inputmode="decimal" value="${String(B.investi||"").replace(".",",")}"></label>`
+        :`<label>Solde (€)<input id="a2V" type="text" inputmode="decimal" value="${String(v).replace(".",",")}"></label>`}<button class="fyBtn" data-a2edit="">Annuler</button><button class="fyBtn on" data-a2save="${id}">OK</button></div></div>`;
+    return `<div class="a2Cpt" data-a2edit="${id}" title="Modifier le solde"><i style="background:${c}"></i><div class="n"><b>${esc(n)}</b><small>${esc(s)}${m?" · "+depuisQuand(m):""}</small></div>
+      <div class="v">${eur(Math.round(v*100)/100)}${id==="btc"&&pv!=null?`<small class="${pv<0?"n":"p"}">${pv<0?"−":"+"}${eur(Math.abs(Math.round(pv)))} (${pv<0?"−":"+"}${Math.abs(Math.round(pv/B.investi*1000)/10).toString().replace(".",",")} %)</small>`:""}</div></div>`}).join("");
+  const comptes=`<div class="fyCard"><h3>Mes comptes</h3><p class="fySub">Touche un compte pour mettre son solde à jour</p>${cpt}
+    <div class="a2Tot"><span>Total épargné sur les livrets</span><b>${eur(Math.round(totLivrets()*100)/100)}</b></div></div>`;
+  const c=_btcCours,carte=`<div class="fyCard fyCarte"><div class="fyHd"><div><h3>Mon Bitcoin</h3><span class="fyTag">${c?`${c.ch<0?"▼":"▲"} ${Math.abs(c.ch).toFixed(1).replace(".",",")} % 24 h`:"hors ligne"}</span></div></div>
+    <div class="fyCC"><div class="ccHaut"><b>₿ BTC</b><span>${c?`1 BTC = ${kEur(c.eur)}`:""}</span></div>${_btcCourbe?sparkCarte(_btcCourbe):vagues()}<div class="ccNum">${eur(Math.round(vb*100)/100)}</div><div class="ccNom">${B.investi?`${eur(B.investi)} investis`:"Renseigne ton bitcoin"}</div></div></div>`;
+  return `<div class="a2"><div class="a2Col">${pat}${obj}</div><div class="a2Col">${comptes}${carte}</div></div>`}
+{const _vaOld=vueArgent;vueArgent=function(){
+  if(agOng!=="auto")agOng="dash";
+  const tabs=`<div class="fyTabs"><button class="${agOng==="dash"?"on":""}" data-agong="dash">Tableau de bord</button><button class="${agOng==="auto"?"on":""}" data-agong="auto">Voiture</button></div>`;
+  if(agOng==="auto"){if(!agSel)agSel=moisCle();return tabs+vueVoiture()}
+  return tabs+vueArgent2()}}
+const ag2Num=v=>{const n=parseFloat(String(v||"").replace(/\s/g,"").replace(",","."));return isFinite(n)?n:NaN};
+function ag2Enregistrer(id){const v=ag2Num(($("a2V")||{}).value);if(isNaN(v)||v<0){notif("[ SYSTÈME ]","Montant invalide.");return}
+  const now=Date.now();
+  if(id==="cc"){const c=agCC();c.solde=Math.round(v*100)/100;c._maj=now}
+  else if(id==="btc"){const B=agBTC(),inv=ag2Num(($("a2I")||{}).value);
+    if(!_btcCours||!_btcCours.eur){notif("[ SYSTÈME ]","Cours du bitcoin indisponible, réessaie dans un instant.");chargerBTC(true);return}
+    B.qte=Math.round(v/_btcCours.eur*1e8)/1e8;if(!isNaN(inv))B.investi=Math.round(inv*100)/100;B._maj=now}
+  else{const l=agLivrets().find(x=>x.id===id);if(!l)return;l.solde=Math.round(v*100)/100;l.hist=[...(l.hist||[]),{t:now,solde:l.solde}].slice(-60);l._maj=now}
+  ag2Edit=null;ag2Photo();sauver();invalider&&invalider();sfx("clic");ag2Verif();rendreSys()}
+document.addEventListener("click",e=>{if(sysVue!=="argent")return;let t;
+  if(t=e.target.closest("[data-a2save]")){ag2Enregistrer(t.dataset.a2save);return}
+  if(t=e.target.closest("[data-a2edit]")){if(e.target.closest(".a2Cpt.edit")&&t.classList.contains("a2Cpt"))return;ag2Edit=t.dataset.a2edit||null;sfx("clic");rendreSys();if(ag2Edit)setTimeout(()=>{const i=$("a2V");if(i){i.focus();i.select()}},40);return}
+  if(t=e.target.closest("[data-a2form]")){ag2Form=t.dataset.a2form==="1";sfx("clic");rendreSys();if(ag2Form)setTimeout(()=>{const i=$("a2N");if(i)i.focus()},40);return}
+  if(t=e.target.closest("[data-a2sug]")){const[c,s,...n]=t.dataset.a2sug.split("|");ag2Br={nom:n.join("|"),cible:c,src:s,ech:""};ag2Form=true;sfx("clic");rendreSys();return}
+  if(t=e.target.closest("[data-a2add]")){const nom=($("a2N").value||"").trim(),cible=ag2Num($("a2C").value);
+    if(!nom||isNaN(cible)||cible<=0){notif("[ SYSTÈME ]","Donne un nom et un montant à ton objectif.");return}
+    const O=ag2Objs();O.l.push({id:"o"+Date.now().toString(36),nom,cible:Math.round(cible*100)/100,src:$("a2S").value,ech:$("a2E").value||"",cree:auj()});O._maj=Date.now();
+    ag2Form=false;ag2Br={nom:"",cible:"",src:"ep",ech:""};sauver();invalider&&invalider();sfx("clic");ag2Verif();rendreSys();return}
+  if(t=e.target.closest("[data-a2del]")){const id=t.dataset.a2del;if(ag2Arme!==id){ag2Arme=id;rendreSys();setTimeout(()=>{if(ag2Arme===id){ag2Arme=null;if(sysVue==="argent")rendreSys()}},4000);return}
+    const O=ag2Objs();O.l=O.l.filter(o=>o.id!==id);O._maj=Date.now();ag2Arme=null;sauver();invalider&&invalider();rendreSys();return}});
+document.addEventListener("input",e=>{const i=e.target&&e.target.id;if(i==="a2N")ag2Br.nom=e.target.value;else if(i==="a2C")ag2Br.cible=e.target.value;else if(i==="a2S")ag2Br.src=e.target.value;else if(i==="a2E")ag2Br.ech=e.target.value});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="a2S")ag2Br.src=e.target.value});
+document.addEventListener("keydown",e=>{if(sysVue!=="argent")return;if(e.key==="Enter"&&(e.target.id==="a2V"||e.target.id==="a2I")){e.preventDefault();ag2Enregistrer(ag2Edit)}else if(e.key==="Escape"&&ag2Edit){ag2Edit=null;rendreSys();e.stopPropagation()}},true);
 </script>
 </body>
 </html>
